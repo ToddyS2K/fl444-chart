@@ -21,7 +21,7 @@
 /* 02/12/2026 (richiesta di Marco): i colori di Telegram, sfondo come quello della chat e riquadri come i messaggi */
 :root {
   /* Telegram Desktop, tema chiaro: sfondo della chat #e6ebee, messaggi bianchi, blu #168acd */
-  --bg: #e6ebee; --bg2: #ffffff; --panel: #ffffff; --panel2: #f1f5f8; --fg: #000000; --fg2: #36414b; --muted: #8a9aa8;
+  --bg: #e6ebee; --bg2: #ffffff; --panel: #ffffff; --panel2: #f1f5f8; --fg: #000000; --fg2: #36414b; --muted: #74838f; --head: #4f5d69;
   --line: #dde4ea; --line2: #edf1f4;
   --accent: #168acd; --accent2: #3a95d5; --accbg: rgba(22,138,205,.10);
   --up: #12a066; --down: #d63c4e; --neu: #7d8a96; --warn: #c48a06;
@@ -35,7 +35,7 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   /* i colori di Telegram Desktop, tema scuro (dallo screenshot di Marco del 02/12/2026): sfondo della chat #0e1621,
      riquadri dei messaggi #182533, pulsanti dei messaggi #1e2c3a, barre #17212b, testo secondario #6d7f8f, blu #2f6ea5 */
-  --bg: #0e1621; --bg2: #17212b; --panel: #182533; --panel2: #1e2c3a; --fg: #f5f5f5; --fg2: #c5d0db; --muted: #6d7f8f;
+  --bg: #0e1621; --bg2: #17212b; --panel: #182533; --panel2: #1e2c3a; --fg: #f5f5f5; --fg2: #c5d0db; --muted: #8597a8; --head: #a9b8c6;
   --line: #243445; --line2: #1f2d3c;
   --accent: #6ab2f2; --accent2: #2f6ea5; --accbg: rgba(47,110,165,.28);
   --up: #4fce8f; --down: #ef6b7b; --neu: #7d8fa1; --warn: #e9b949;
@@ -46,7 +46,7 @@
 :root[data-theme="dark"] {
   /* i colori di Telegram Desktop, tema scuro (dallo screenshot di Marco del 02/12/2026): sfondo della chat #0e1621,
      riquadri dei messaggi #182533, pulsanti dei messaggi #1e2c3a, barre #17212b, testo secondario #6d7f8f, blu #2f6ea5 */
-  --bg: #0e1621; --bg2: #17212b; --panel: #182533; --panel2: #1e2c3a; --fg: #f5f5f5; --fg2: #c5d0db; --muted: #6d7f8f;
+  --bg: #0e1621; --bg2: #17212b; --panel: #182533; --panel2: #1e2c3a; --fg: #f5f5f5; --fg2: #c5d0db; --muted: #8597a8; --head: #a9b8c6;
   --line: #243445; --line2: #1f2d3c;
   --accent: #6ab2f2; --accent2: #2f6ea5; --accbg: rgba(47,110,165,.28);
   --up: #4fce8f; --down: #ef6b7b; --neu: #7d8fa1; --warn: #e9b949;
@@ -86,14 +86,6 @@ body .app { height: calc(100vh - var(--tg-safe-area-inset-top, 0px) - var(--tg-c
 .pill.demo { color: var(--warn); background: var(--warnbg); border-color: transparent }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 25%, transparent) }
 
-/* sessioni */
-.sess { display: grid; gap: 3px; width: 300px }
-.sess .bar { position: relative; height: 18px; border-radius: 6px; background: var(--panel); border: 1px solid var(--line); overflow: hidden }
-.sess .b { position: absolute; top: 2px; bottom: 2px; border-radius: 4px; font-size: 10px; font-weight: 600; display: flex; align-items: center; padding-left: 6px; white-space: nowrap; overflow: hidden }
-.sess .b.on { color: var(--fg) }
-.sess .b.off { opacity: .45; color: var(--fg2) }
-.sess .now { position: absolute; top: -1px; bottom: -1px; width: 2px; background: var(--accent); box-shadow: 0 0 6px var(--accent) }
-.sess .tk { display: flex; justify-content: space-between; font: 500 9.5px var(--mono); color: var(--muted) }
 
 .spacer { flex: 1 }
 .next { display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow) }
@@ -169,7 +161,7 @@ body .app { height: calc(100vh - var(--tg-safe-area-inset-top, 0px) - var(--tg-c
 
 /* tabella di oggi */
 table.ev { width: 100%; border-collapse: collapse }
-table.ev th { position: sticky; top: 0; background: var(--panel2); text-align: left; font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; padding: 8px 12px; z-index: 1 }
+table.ev th { position: sticky; top: 0; background: var(--panel2); text-align: left; font-size: 10.5px; font-weight: 700; color: var(--head); text-transform: uppercase; letter-spacing: .6px; padding: 8px 12px; z-index: 1 }
 table.ev th.r, table.ev td.r { text-align: right }
 table.ev td { padding: 8px 12px; border-top: 1px solid var(--line2); white-space: nowrap }
 table.ev tr.past td { color: var(--muted) }
@@ -222,6 +214,34 @@ td.act.pos { color: var(--up) !important; font-weight: 700 } td.act.neg { color:
   background: var(--neubg); color: var(--fg2) }
 .eachip.open { background: var(--warnbg); color: var(--warn) }
 .eachip.mute { opacity: .6 }
+/* COT (02/12/2026, mockup docs/mockup/Macro_Desk_COT.html): una riga per valuta, il grafico dei 3 anni al tocco */
+.cot-list { padding: 6px 10px 10px; display: grid; gap: 6px }
+.cot-row { border: 1px solid var(--line2); background: var(--panel2); border-radius: 11px; cursor: pointer; transition: border-color .15s }
+.cot-row:hover { border-color: var(--accent) }
+.cot-row .top { display: grid; grid-template-columns: 70px 150px minmax(0, 1fr) 104px 14px; gap: 12px; align-items: center; padding: 9px 12px }
+.cot-row .cur { font-size: 12.5px }
+.cot-read b { display: block; font-size: 12.5px; letter-spacing: .2px }
+.cot-read small { color: var(--muted); font-size: 10.5px }
+.cot-read.L b { color: var(--up) } .cot-read.S b { color: var(--down) } .cot-read.N b { color: var(--fg2) }
+.cot-gauge { position: relative; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--downbg) 0 10%, var(--line) 10% 90%, var(--upbg) 90% 100%) }
+.cot-gauge .dot { position: absolute; top: 50%; width: 13px; height: 13px; border-radius: 50%; transform: translate(-50%, -50%); border: 2px solid var(--panel2) }
+.cot-gl { display: flex; justify-content: space-between; font-size: 9px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: .5px }
+.cot-num { text-align: right }
+.cot-num b { font: 700 13px var(--mono) } .cot-num small { display: block; font: 500 10.5px var(--mono) }
+.cot-num .pos, .cot-row .pos { color: var(--up) } .cot-num .neg, .cot-row .neg { color: var(--down) }
+.cot-row .chev { color: var(--muted); transition: transform .2s } .cot-row.open .chev { transform: rotate(180deg) }
+.cot-hf { display: inline-flex; margin-left: 6px; font-size: 9.5px; font-weight: 700; color: var(--accent); background: var(--accbg);
+  border-radius: 4px; padding: 0 5px; vertical-align: 1px }
+.cot-chart { display: none; padding: 0 12px 12px } .cot-row.open .cot-chart { display: block }
+.cot-chart svg { display: block; width: 100%; height: 180px }
+.cot-leg { display: flex; gap: 14px; font-size: 10.5px; color: var(--muted); margin: 2px 0 6px; flex-wrap: wrap }
+.cot-leg i { display: inline-block; width: 16px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 5px }
+.cot-tip { position: fixed; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px;
+  font: 500 11.5px var(--mono); box-shadow: 0 4px 14px rgba(0,0,0,.25); display: none; z-index: 30; color: var(--fg) }
+@media (max-width: 640px) {
+  .cot-row .top { grid-template-columns: 62px minmax(0, 1fr) 80px 14px; gap: 8px }
+  .cot-row .top .gw { grid-column: 1 / -1; grid-row: 2 }
+}
 .eaflag { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; font: 700 10px var(--mono); color: var(--warn);
   background: var(--warnbg); border-radius: 4px; padding: 1px 5px; vertical-align: 1px }
 .tab .tdot[hidden] { display: none }
@@ -246,7 +266,7 @@ td.act.pos { color: var(--up) !important; font-weight: 700 } td.act.neg { color:
 .tabpane { display: none } .tabpane.on { display: block }
 
 /* settimana */
-.wk-day { padding: 8px 14px 4px; font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; position: sticky; top: 0; background: var(--panel); z-index: 1 }
+.wk-day { padding: 8px 14px 4px; font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--head); display: flex; justify-content: space-between; position: sticky; top: 0; background: var(--panel); z-index: 1 }
 .wk-day.today { color: var(--accent) }
 .wk-day.go { cursor: pointer } .wk-day.go:hover span:first-child { color: var(--accent) }
 .wk-sec { display: flex; align-items: center; gap: 8px; padding: 12px 14px 4px; font-size: 11px; font-weight: 800; letter-spacing: .7px;
@@ -279,7 +299,7 @@ td.act.pos { color: var(--up) !important; font-weight: 700 } td.act.neg { color:
 
 /* banche centrali */
 table.cbt { width: 100%; border-collapse: collapse; font-size: 12px }
-table.cbt th { text-align: left; font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; padding: 9px 12px; background: var(--panel2) }
+table.cbt th { text-align: left; font-size: 10.5px; font-weight: 700; color: var(--head); text-transform: uppercase; letter-spacing: .6px; padding: 9px 12px; background: var(--panel2) }
 table.cbt td { padding: 9px 12px; border-top: 1px solid var(--line2) }
 /* intestazioni e celle su una riga (02/12/2026, segnalazione di Marco: andavano a capo); se non ci sta, scorre */
 table.cbt th, table.cbt td { white-space: nowrap; vertical-align: middle }
@@ -290,14 +310,6 @@ table.cbt .r { text-align: right }
 .prob .bar i { display: block; height: 100% }
 
 /* divergenze */
-.dv { padding: 8px 14px }
-.dvr { display: grid; grid-template-columns: 70px minmax(0, 1fr) 82px; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line2) }
-.dvr:last-child { border-bottom: 0 }
-.dvr .p { font: 700 12.5px var(--mono) }
-.dvr .why { font-size: 11px; color: var(--muted); margin-top: 1px; grid-column: 2 }
-.dvr .bar { height: 6px; border-radius: 3px; background: var(--line2); overflow: hidden }
-.dvr .bar i { display: block; height: 100%; border-radius: 3px }
-.dvr .s { text-align: right; font: 700 11.5px var(--mono) }
 .hint { font-size: 11.5px; color: var(--muted); padding: 10px 14px 0 }
 
 .info { padding: 12px 16px; font-size: 12px; color: var(--fg2) }
@@ -318,7 +330,6 @@ table.cbt .r { text-align: right }
   .app { padding: 0 12px 12px }
   .ccy { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
   .main { grid-template-columns: 1fr }
-  .sess { display: none }
   .clock { display: none }
   .next { width: 100% }
   /* sul telefono lo schermo intero in alto a destra, sulla riga del titolo (02/12/2026, richiesta di Marco) */
@@ -355,7 +366,6 @@ table.cbt .r { text-align: right }
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></symbol>
   <symbol id="i-flat" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M16 8l4 4-4 4"/></symbol>
   <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.8 3 5 5.2 5 10a5 5 0 0 1-10 0c0-2.6 1.6-3.8 2-5.8 1 .9 1.8 2 3 2.3-.4-2.3-.9-4.3 0-6.5z"/></symbol>
-  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
   <symbol id="i-news" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
@@ -365,6 +375,7 @@ table.cbt .r { text-align: right }
   <symbol id="i-ship" viewBox="0 0 24 24"><path d="M3 17l2 3h14l2-3H3zM6 17V9h12v8M12 9V4M9 4h6"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+  <symbol id="i-cot" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
   <symbol id="i-down2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
@@ -380,10 +391,6 @@ table.cbt .r { text-align: right }
       <div><b>FL444 Macro Desk</b><span id="wk">—</span></div>
     </div>
     <span class="pill" id="clima" hidden></span>
-    <div class="sess" id="sessbox">
-      <div class="bar" id="sess"></div>
-      <div class="tk"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
-    </div>
     <div class="spacer"></div>
     <div class="next" id="nextbox" hidden>
       <div class="ic"><svg class="i"><use href="#i-bolt"/></svg></div>
@@ -395,6 +402,7 @@ table.cbt .r { text-align: right }
   </div>
 
   <div class="msg" id="msg" hidden></div>
+  <div class="cot-tip" id="cottip"></div>
 
   <div class="ccy" id="ccy"></div>
 
@@ -427,14 +435,14 @@ table.cbt .r { text-align: right }
         <button class="tab" data-t="ea" id="tabea"><svg class="i s"><use href="#i-alert"/></svg>EA<span class="tdot" hidden></span></button>
         <button class="tab" data-t="vn" id="tabvn"><svg class="i s"><use href="#i-bolt"/></svg>Volatility<span class="tdot" hidden></span></button>
         <button class="tab" data-t="cb"><svg class="i s"><use href="#i-bank"/></svg>Banche</button>
-        <button class="tab" data-t="dv"><svg class="i s"><use href="#i-scale"/></svg>Divergenze</button>
+        <button class="tab" data-t="cot"><svg class="i s"><use href="#i-cot"/></svg>COT</button>
         <button class="tab" data-t="in"><svg class="i s"><use href="#i-info"/></svg>Bias</button>
       </div>
       <div class="pb">
         <div class="tabpane on" id="t-wk"></div>
         <div class="tabpane" id="t-cb"></div>
-        <div class="tabpane" id="t-dv"></div>
         <div class="tabpane" id="t-in"></div>
+        <div class="tabpane" id="t-cot"></div>
         <div class="tabpane" id="t-vn"></div>
         <div class="tabpane" id="t-ea"></div>
       </div>
@@ -601,7 +609,7 @@ table.cbt .r { text-align: right }
     $("stamp").textContent = "dati " + hm(d.made);
     $("stamp").title = "Calendario letto alle " + (d.cal ? hm(d.cal) : "—") + (d.ai ? " · temi e driver delle " + hm(d.ai) + " (" + (d.ai_by || "AI") + ")" : "") +
       " · la pagina si aggiorna da sola ogni 5 minuti";
-    renderCcy(); renderToday(); renderWeek(); renderCB(); renderDiv(); renderInfo(); renderThemes(); renderVnow(); renderEA(); renderNext();
+    renderCcy(); renderToday(); renderWeek(); renderCB(); renderInfo(); renderThemes(); renderVnow(); renderEA(); renderCot(); renderNext();
   }
 
   function renderCcy() {
@@ -732,19 +740,87 @@ table.cbt .r { text-align: right }
     $("t-cb").innerHTML = h + '</tbody></table><div class="hint">Tasso e previsione dal calendario di Forex Factory. La previsione di una riunione compare di solito nella settimana prima.</div>';
   }
 
-  function renderDiv() {
-    var m = {}; D.ccy.forEach(function (x) { m[x.c] = x; });
-    var order = ["EUR", "GBP", "AUD", "NZD", "USD", "CAD", "CHF", "JPY"], P = [];
-    for (var i = 0; i < 8; i++) for (var j = i + 1; j < 8; j++) if (m[order[i]] && m[order[j]]) P.push([order[i], order[j], m[order[i]].score - m[order[j]].score]);
-    P.sort(function (a, b) { return Math.abs(b[2]) - Math.abs(a[2]); });
-    var h = '<div class="hint">Le coppie con le due valute più lontane per bias. Un quadro, non un segnale.</div><div class="dv">';
-    P.slice(0, 8).forEach(function (p) {
-      var v = p[2], col = v > 0 ? "var(--up)" : "var(--down)";
-      h += '<div class="dvr"><span class="p">' + p[0] + p[1] + '</span><span class="bar"><i style="width:' + Math.min(100, Math.abs(v) / 1.2 * 100) + "%;background:" + col + '"></i></span>' +
-        '<span class="s" style="color:' + col + '">' + (v > 0 ? "BUY" : "SELL") + " " + Math.abs(v).toFixed(2).replace(".", ",") + "</span>" +
-        '<span></span><span class="why">' + p[0] + " " + m[p[0]].bias + " · " + p[1] + " " + m[p[1]].bias + "</span></div>";
+  // ---- COT (02/12/2026): large speculators come dato principale, hedge fund nel grafico e come conferma (HF)
+  var cotOpen = {};
+  function kn(n) { var a = Math.abs(n) / 1000; return (n > 0 ? "+" : n < 0 ? "−" : "") + (a >= 10 ? Math.round(a) : a.toFixed(1).replace(".", ",")) + "k"; }
+  function dmyS(s) { var p = s.split("-"); return p[2] + "/" + p[1] + "/" + p[0].slice(2); }
+  // la lettura in parole: "affollato" solo se l'estremo dei 3 anni e il verso coincidono
+  function cotReading(net, idx) {
+    if (idx >= 90 && net > 0) return ["L", "Long affollato", "il più long da 3 anni"];
+    if (idx <= 10 && net < 0) return ["S", "Short affollato", "il più short da 3 anni"];
+    var sub = idx >= 90 ? "lo short più piccolo dei 3 anni" : idx <= 10 ? "il long più piccolo dei 3 anni" :
+              idx >= 70 ? "verso il massimo dei 3 anni" : idx <= 30 ? "verso il minimo dei 3 anni" : "nella media dei 3 anni";
+    return [net > 0 ? "L" : "S", net > 0 ? "Long" : "Short", sub];
+  }
+  function cotChart(c, dates, x) {
+    var W = 700, H = 180, L = 44, R = 8, T = 8, B = 20, n = dates.length;
+    var ls = x.ls, lf = x.lf, lsv = ls.filter(function (v) { return v !== null; });
+    var all = lsv.concat(lf.filter(function (v) { return v !== null; })).concat([0]);
+    var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), pad = (hi - lo) * .06; lo -= pad; hi += pad;
+    var X = function (i) { return L + i / (n - 1) * (W - L - R); }, Y = function (v) { return T + (hi - v) / (hi - lo) * (H - T - B); };
+    var mn = Math.min.apply(null, lsv), mx = Math.max.apply(null, lsv), band = (mx - mn) * .1;
+    var path = function (arr) { var d = "", s = false; arr.forEach(function (v, i) { if (v === null) { s = false; return; } d += (s ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); s = true; }); return d; };
+    var last = ls[n - 1], col = last >= 0 ? "var(--up)" : "var(--down)", mono = 'font-size="10" fill="var(--muted)" font-family="IBM Plex Mono"';
+    var h = '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" data-c="' + c + '">' +
+      '<rect x="' + L + '" y="' + Y(mx) + '" width="' + (W - L - R) + '" height="' + (Y(mx - band) - Y(mx)) + '" fill="var(--upbg)"/>' +
+      '<rect x="' + L + '" y="' + Y(mn + band) + '" width="' + (W - L - R) + '" height="' + (Y(mn) - Y(mn + band)) + '" fill="var(--downbg)"/>';
+    [hi - pad, 0, lo + pad].forEach(function (v) {
+      h += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--line)" ' + (v === 0 ? "" : 'stroke-dasharray="2 4"') + "/>" +
+        '<text x="' + (L - 6) + '" y="' + (Y(v) + 3) + '" text-anchor="end" ' + mono + ">" + kn(Math.round(v)) + "</text>";
     });
-    $("t-dv").innerHTML = h + "</div>";
+    [0, Math.floor(n / 3), Math.floor(2 * n / 3), n - 1].forEach(function (i) {
+      h += '<text x="' + X(i) + '" y="' + (H - 4) + '" text-anchor="' + (i === 0 ? "start" : i === n - 1 ? "end" : "middle") + '" ' + mono + ">" + dmyS(dates[i]) + "</text>";
+    });
+    return h + '<path d="' + path(lf) + '" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+      '<path d="' + path(ls) + '" fill="none" stroke="' + col + '" stroke-width="2"/>' +
+      '<circle cx="' + X(n - 1) + '" cy="' + Y(last) + '" r="3.5" fill="' + col + '"/>' +
+      '<line class="cross" x1="0" x2="0" y1="' + T + '" y2="' + (H - B) + '" stroke="var(--accent)" stroke-width="1" visibility="hidden"/></svg>';
+  }
+  function renderCot() {
+    var el = $("t-cot"), C = D.cot;
+    if (!C || !C.dates || !C.dates.length) {
+      el.innerHTML = '<div class="empty">' + (D.cot === undefined ? "COT non disponibile: serve il bot aggiornato." : "COT in arrivo: il bot lo legge dalla CFTC al primo giro.") + "</div>";
+      return;
+    }
+    var dates = C.dates;
+    var h = '<div class="hint">Large speculators sui futures CME · posizioni al martedì ' + dmyS(dates[dates.length - 1]) +
+      " · CFTC, ogni settimana. Tocca una valuta per il grafico dei 3 anni. USD non ha un future CME: si legge al contrario sulle altre.</div>";
+    h += '<div class="cot-list">' + ["EUR", "GBP", "JPY", "CHF", "AUD", "NZD", "CAD"].filter(function (c) { return C.ccy[c]; }).map(function (c) {
+      var x = C.ccy[c], net = x.ls[x.ls.length - 1], r = cotReading(net, x.idx), lfNet = x.lf[x.lf.length - 1];
+      var crowd = /affollato/.test(r[1]);
+      var hf = crowd && lfNet !== null && x.lf_idx !== null && ((r[0] === "L" && x.lf_idx >= 90 && lfNet > 0) || (r[0] === "S" && x.lf_idx <= 10 && lfNet < 0));
+      var dot = r[0] === "L" ? "var(--up)" : "var(--down)";
+      var chg = Math.abs(x.chg) < 500 ? "≈ invariato" : (x.chg >= 0 ? "▲ " : "▼ ") + kn(x.chg).replace(/^[+−]/, "") + " sett.";
+      return '<div class="cot-row' + (cotOpen[c] ? " open" : "") + '" data-c="' + c + '"><div class="top">' +
+        "<div>" + sym(c, true) + '<span class="cur">' + c + "</span></div>" +
+        '<div class="cot-read ' + (crowd ? r[0] : "N") + '"><b>' + r[1] + (hf ? '<span class="cot-hf" title="Anche gli hedge fund sono all\'estremo">HF</span>' : "") +
+        "</b><small>" + r[2] + "</small></div>" +
+        '<div class="gw"><div class="cot-gauge"><span class="dot" style="left:' + x.idx + "%;background:" + dot + '"></span></div>' +
+        '<div class="cot-gl"><span>min 3 anni</span><span>max 3 anni</span></div></div>' +
+        '<div class="cot-num"><b class="' + (net >= 0 ? "pos" : "neg") + '">' + kn(net) + '</b><small class="' + (x.chg >= 0 ? "pos" : "neg") + '">' + chg + "</small></div>" +
+        ic("i-down2", "i s chev") + "</div>" +
+        '<div class="cot-chart"><div class="cot-leg"><span><i style="border-color:' + dot + '"></i>Large speculators</span>' +
+        '<span><i style="border-color:var(--muted);border-top-style:dashed"></i>Hedge fund</span><span>fasce: 10% più alto e più basso dei 3 anni</span></div>' +
+        cotChart(c, dates, x) + "</div></div>";
+    }).join("") + "</div>";
+    el.innerHTML = h;
+    var tip = $("cottip");
+    el.querySelectorAll(".cot-row").forEach(function (row) {
+      row.querySelector(".top").onclick = function () { row.classList.toggle("open"); cotOpen[row.dataset.c] = row.classList.contains("open"); };
+    });
+    el.querySelectorAll(".cot-chart svg").forEach(function (sv) {
+      var x = C.ccy[sv.dataset.c], n = dates.length, cross = sv.querySelector(".cross");
+      var move = function (cx0, cy0) {
+        var r = sv.getBoundingClientRect(), fx = (cx0 - r.left) / r.width * 700;
+        var i = Math.max(0, Math.min(n - 1, Math.round((fx - 44) / (700 - 52) * (n - 1)))), cx = 44 + i / (n - 1) * (700 - 52);
+        cross.setAttribute("x1", cx); cross.setAttribute("x2", cx); cross.setAttribute("visibility", "visible");
+        tip.innerHTML = dmyS(dates[i]) + "<br>Large spec " + (x.ls[i] !== null ? kn(x.ls[i]) : "—") + (x.lf[i] !== null ? "<br>Hedge fund " + kn(x.lf[i]) : "");
+        tip.style.display = "block"; tip.style.left = Math.min(cx0 + 12, innerWidth - 150) + "px"; tip.style.top = (cy0 - 10) + "px";
+      };
+      sv.onmousemove = function (ev) { move(ev.clientX, ev.clientY); };
+      sv.ontouchmove = function (ev) { var t = ev.touches[0]; if (t) move(t.clientX, t.clientY); };
+      sv.onmouseleave = sv.ontouchend = function () { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); };
+    });
   }
 
   function renderInfo() {
@@ -887,30 +963,6 @@ table.cbt .r { text-align: right }
     $("cd").textContent = s >= 86400 ? wd(e.t) + " " + hm(e.t) : [Math.floor(s / 3600), Math.floor(s % 3600 / 60), s % 60].map(function (v) { return (v < 10 ? "0" : "") + v; }).join(":");
   }
 
-  // sessioni in ora italiana: le ore locali di ogni piazza, con il suo fuso
-  var SESS = [["Sydney", "Australia/Sydney", 7, 16, "#8b5cf6"], ["Tokyo", "Asia/Tokyo", 9, 18, "#ec4899"],
-              ["Londra", "Europe/London", 8, 17, "#3b82f6"], ["New York", "America/New_York", 8, 17, "#10b981"]];
-  function offsetMin(zone, d) {
-    var p = new Intl.DateTimeFormat("en-US", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(d);
-    var g = {}; p.forEach(function (x) { g[x.type] = +x.value; });
-    return (Date.UTC(g.year, g.month - 1, g.day, g.hour, g.minute) - Math.floor(d.getTime() / 60000) * 60000) / 60000;
-  }
-  function renderSess() {
-    var d = new Date(), rome = offsetMin(TZ, d), h = "", open = [];
-    var nowR = (((d.getUTCHours() * 60 + d.getUTCMinutes() + rome) % 1440) + 1440) % 1440 / 60;
-    SESS.forEach(function (s, k) {
-      var shift = (rome - offsetMin(s[1], d)) / 60, a = (s[2] + shift + 24) % 24, b = (s[3] + shift + 24) % 24;
-      var segs = a < b ? [[a, b]] : [[a, 24], [0, b]], on = a < b ? nowR >= a && nowR < b : nowR >= a || nowR < b;
-      if (on) open.push(s[0]);
-      segs.forEach(function (x) {
-        h += '<div class="b" style="left:' + x[0] / 24 * 100 + "%;width:" + (x[1] - x[0]) / 24 * 100 + "%;background:color-mix(in srgb, " + s[4] + " " + (on ? 45 : 18) + "%, transparent);top:" + (k % 2 ? 9 : 2) + 'px;height:7px"></div>';
-      });
-    });
-    h += '<div class="now" style="left:' + nowR / 24 * 100 + '%"></div>';
-    $("sess").innerHTML = h;
-    $("sessbox").title = "Sessioni in ora italiana · aperte: " + (open.join(", ") || "nessuna");
-  }
-
   function pick(c) {
     sel = c;
     $("flt").classList.toggle("on", !!c);
@@ -931,7 +983,7 @@ table.cbt .r { text-align: right }
     if (D) renderNext();
   }
   setInterval(tick, 1000);
-  setInterval(function () { renderSess(); if (D) { renderToday(); renderWeek(); renderEA(); } }, 60000);
+  setInterval(function () { if (D) { renderToday(); renderWeek(); renderEA(); } }, 60000);
   setInterval(load, RELOAD_MS);
   document.addEventListener("visibilitychange", function () {
     if (!document.hidden && Date.now() - loadedAt > RELOAD_MS) load();
@@ -942,7 +994,7 @@ table.cbt .r { text-align: right }
   if (!window.crypto || !crypto.subtle || typeof DecompressionStream === "undefined") {
     showMsg("Questo browser è troppo vecchio per il Macro Desk.", true);
   } else {
-    tick(); renderSess(); load();
+    tick(); load();
   }
 })();
 </script>
