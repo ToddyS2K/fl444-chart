@@ -18,36 +18,42 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+/* 02/12/2026 (richiesta di Marco): i colori di Telegram, sfondo come quello della chat e riquadri come i messaggi */
 :root {
-  --bg: #eef2f7; --bg2: #e6ecf3; --panel: #ffffff; --panel2: #f6f8fb; --fg: #0f1722; --fg2: #3b4858; --muted: #6c7a8b;
-  --line: #dfe5ec; --line2: #edf1f5;
-  --accent: #2f6fed; --accent2: #7c4dff; --accbg: rgba(47,111,237,.09);
-  --up: #0f9d6b; --down: #d93a52; --neu: #7a8796; --warn: #c98a06;
-  --upbg: rgba(15,157,107,.10); --downbg: rgba(217,58,82,.10); --neubg: rgba(122,135,150,.12); --warnbg: rgba(201,138,6,.12);
+  /* Telegram Desktop, tema chiaro: sfondo della chat #e6ebee, messaggi bianchi, blu #168acd */
+  --bg: #e6ebee; --bg2: #ffffff; --panel: #ffffff; --panel2: #f1f5f8; --fg: #000000; --fg2: #36414b; --muted: #8a9aa8;
+  --line: #dde4ea; --line2: #edf1f4;
+  --accent: #168acd; --accent2: #3a95d5; --accbg: rgba(22,138,205,.10);
+  --up: #12a066; --down: #d63c4e; --neu: #7d8a96; --warn: #c48a06;
+  --upbg: rgba(18,160,102,.10); --downbg: rgba(214,60,78,.10); --neubg: rgba(125,138,150,.12); --warnbg: rgba(196,138,6,.12);
   --hi: #e5484d; --med: #f08c2e;
-  --shadow: 0 1px 2px rgba(16,24,40,.05), 0 4px 14px rgba(16,24,40,.05);
+  --shadow: 0 1px 1px rgba(0,0,0,.06);
   --glow: transparent;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #080c12; --bg2: #0c121a; --panel: #111924; --panel2: #151f2c; --fg: #e8eef5; --fg2: #b3c0ce; --muted: #7d8c9d;
-  --line: #1f2b3a; --line2: #19232f;
-  --accent: #5b9dff; --accent2: #a582ff; --accbg: rgba(91,157,255,.12);
-  --up: #34d399; --down: #fb6f84; --neu: #8794a5; --warn: #f5c04a;
-  --upbg: rgba(52,211,153,.12); --downbg: rgba(251,111,132,.12); --neubg: rgba(135,148,165,.13); --warnbg: rgba(245,192,74,.12);
-  --hi: #ff6369; --med: #ffa04d;
-  --shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 8px 24px rgba(0,0,0,.35);
-  --glow: rgba(91,157,255,.07); color-scheme: dark } }
+  /* i colori di Telegram Desktop, tema scuro (dallo screenshot di Marco del 02/12/2026): sfondo della chat #0e1621,
+     riquadri dei messaggi #182533, pulsanti dei messaggi #1e2c3a, barre #17212b, testo secondario #6d7f8f, blu #2f6ea5 */
+  --bg: #0e1621; --bg2: #17212b; --panel: #182533; --panel2: #1e2c3a; --fg: #f5f5f5; --fg2: #c5d0db; --muted: #6d7f8f;
+  --line: #243445; --line2: #1f2d3c;
+  --accent: #6ab2f2; --accent2: #2f6ea5; --accbg: rgba(47,110,165,.28);
+  --up: #4fce8f; --down: #ef6b7b; --neu: #7d8fa1; --warn: #e9b949;
+  --upbg: rgba(79,206,143,.13); --downbg: rgba(239,107,123,.14); --neubg: rgba(125,143,161,.15); --warnbg: rgba(233,185,73,.13);
+  --hi: #ef5b5b; --med: #f0954a;
+  --shadow: none;
+  --glow: transparent; color-scheme: dark } }
 :root[data-theme="dark"] {
-  --bg: #080c12; --bg2: #0c121a; --panel: #111924; --panel2: #151f2c; --fg: #e8eef5; --fg2: #b3c0ce; --muted: #7d8c9d;
-  --line: #1f2b3a; --line2: #19232f;
-  --accent: #5b9dff; --accent2: #a582ff; --accbg: rgba(91,157,255,.12);
-  --up: #34d399; --down: #fb6f84; --neu: #8794a5; --warn: #f5c04a;
-  --upbg: rgba(52,211,153,.12); --downbg: rgba(251,111,132,.12); --neubg: rgba(135,148,165,.13); --warnbg: rgba(245,192,74,.12);
-  --hi: #ff6369; --med: #ffa04d;
-  --shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 8px 24px rgba(0,0,0,.35);
-  --glow: rgba(91,157,255,.07); color-scheme: dark }
+  /* i colori di Telegram Desktop, tema scuro (dallo screenshot di Marco del 02/12/2026): sfondo della chat #0e1621,
+     riquadri dei messaggi #182533, pulsanti dei messaggi #1e2c3a, barre #17212b, testo secondario #6d7f8f, blu #2f6ea5 */
+  --bg: #0e1621; --bg2: #17212b; --panel: #182533; --panel2: #1e2c3a; --fg: #f5f5f5; --fg2: #c5d0db; --muted: #6d7f8f;
+  --line: #243445; --line2: #1f2d3c;
+  --accent: #6ab2f2; --accent2: #2f6ea5; --accbg: rgba(47,110,165,.28);
+  --up: #4fce8f; --down: #ef6b7b; --neu: #7d8fa1; --warn: #e9b949;
+  --upbg: rgba(79,206,143,.13); --downbg: rgba(239,107,123,.14); --neubg: rgba(125,143,161,.15); --warnbg: rgba(233,185,73,.13);
+  --hi: #ef5b5b; --med: #f0954a;
+  --shadow: none;
+  --glow: transparent; color-scheme: dark }
 
 * { box-sizing: border-box }
 html, body { margin: 0; height: 100% }
@@ -67,7 +73,8 @@ body { padding-top: calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-s
 body .app { height: calc(100vh - var(--tg-safe-area-inset-top, 0px) - var(--tg-content-safe-area-inset-top, 0px)) }
 
 /* barra in alto */
-.top { display: flex; align-items: center; gap: 18px; padding: 12px 2px 0; flex-wrap: wrap }
+.top { display: flex; align-items: center; gap: 18px; padding: 12px 2px 0; flex-wrap: wrap; position: relative }
+.pill[hidden] { display: none }
 .logo { display: flex; align-items: center; gap: 10px }
 .mark { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: #fff;
   background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 4px 14px rgba(47,111,237,.35) }
@@ -117,6 +124,14 @@ body .app { height: calc(100vh - var(--tg-safe-area-inset-top, 0px) - var(--tg-c
 .cc.SELL::after { background: linear-gradient(90deg, var(--down), transparent); opacity: 1 }
 .cc .h { display: flex; align-items: center; gap: 8px }
 .cc .code { font-weight: 800; font-size: 16px; letter-spacing: .6px }
+/* simbolo della valuta in un tondo del suo colore (02/12/2026, richiesta di Marco; le bandiere emoji su Windows
+   escono come lettere) */
+.sym { width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; flex: none;
+  font: 700 13px var(--mono); letter-spacing: -.5px; color: var(--c);
+  background: color-mix(in srgb, var(--c) 18%, transparent); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent) }
+.sym.l2 { font-size: 10.5px } .sym.l3 { font-size: 8.5px }
+.sym.sm { width: 20px; height: 20px; font-size: 10px; vertical-align: middle; margin-right: 6px }
+.sym.sm.l2 { font-size: 8.5px } .sym.sm.l3 { font-size: 7px }
 .bias { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 800; letter-spacing: .7px; padding: 3px 7px; border-radius: 6px }
 .bias.BUY { background: var(--upbg); color: var(--up) } .bias.SELL { background: var(--downbg); color: var(--down) } .bias.NEUTRAL { background: var(--neubg); color: var(--neu) }
 .rate { display: flex; align-items: baseline; gap: 6px; margin-top: 8px }
@@ -270,6 +285,16 @@ table.cbt .r { text-align: right }
   .sess { display: none }
   .clock { display: none }
   .next { width: 100% }
+  /* sul telefono lo schermo intero in alto a destra, sulla riga del titolo (02/12/2026, richiesta di Marco) */
+  .fullbtn { position: absolute; top: 12px; right: 2px }
+  /* due schede per riga: simbolo, codice e bias stanno su una riga */
+  .cc .h { gap: 6px }
+  .cc .code { font-size: 14px; letter-spacing: .3px }
+  .cc .bias { padding: 3px 5px; font-size: 9.5px; letter-spacing: .3px }
+  .cc .bias svg { display: none }
+  .sym { width: 22px; height: 22px; font-size: 11px }
+  .sym.l2 { font-size: 9px } .sym.l3 { font-size: 7.5px }
+  .ph .sub { display: none }   /* il titolo del pannello su una riga, accanto a ‹ Oggi › */
   .drv { -webkit-line-clamp: 4 }
   .rate .v { font-size: 22px }
 }
@@ -387,6 +412,14 @@ table.cbt .r { text-align: right }
   var RELOAD_MS = 5 * 60 * 1000;          // la pagina rilegge il gist da sola: lavoro del dispositivo, non del bot
   var TZ = "Europe/Rome";
   var D = null, sel = null, loadedAt = 0;
+  // simbolo e colore delle otto valute (tondo .sym)
+  var SYM = { USD: ["$", "#3fb37f"], EUR: ["€", "#4c8df0"], GBP: ["£", "#9b7bf0"], JPY: ["¥", "#ef5b5b"],
+              CHF: ["Fr", "#f08a4b"], AUD: ["A$", "#e9b949"], NZD: ["NZ$", "#2ec4c4"], CAD: ["C$", "#e2557f"] };
+  function sym(c, small) {
+    var s = SYM[c] || [c.charAt(0), "#7d8fa1"];
+    return '<span class="sym' + (small ? " sm" : "") + (s[0].length > 2 ? " l3" : s[0].length > 1 ? " l2" : "") +
+      '" style="--c:' + s[1] + '">' + s[0] + "</span>";
+  }
   var NAMES = { USD: "Dollaro USA", EUR: "Euro", GBP: "Sterlina", JPY: "Yen", CHF: "Franco svizzero",
                 AUD: "Dollaro australiano", NZD: "Dollaro neozelandese", CAD: "Dollaro canadese" };
 
@@ -542,7 +575,7 @@ table.cbt .r { text-align: right }
         '</span><span class="surp ' + (x.last.bw === 1 ? "pos" : x.last.bw === 2 ? "neg" : "flat") + '" title="Previsto">' + (x.last.f ? "prev. " + it(x.last.f) : "—") + "</span></div>"
         : '<div class="t">—</div><div class="r"><span class="n">Nessun dato nelle ultime due settimane</span></div>';
       return '<div class="cc ' + x.bias + (sel === x.c ? " sel" : "") + '" data-c="' + x.c + '" title="' + esc(NAMES[x.c]) + ' · tocca per filtrare le news">' +
-        '<div class="h"><span class="code">' + x.c + '</span><span class="bias ' + x.bias + '">' + ic(bi) + x.bias + "</span></div>" +
+        '<div class="h">' + sym(x.c) + '<span class="code">' + x.c + '</span><span class="bias ' + x.bias + '">' + ic(bi) + x.bias + "</span></div>" +
         '<div class="rate"><span class="v">' + (it(x.rate) || "—") + '</span><span class="cb">' + esc(x.bank) + "</span></div>" +
         '<div class="move" title="Ultima mossa: ' + esc(moveText(x.move)) + '">' + mv + "</div>" +
         '<div class="str" title="Forza del bias: ' + String(x.score).replace(".", ",") + '">' + bars + "</div>" +
@@ -641,7 +674,7 @@ table.cbt .r { text-align: right }
     rows.forEach(function (x) {
       var nx = x.next, col = nx && nx.exp === "up" ? "var(--up)" : nx && nx.exp === "down" ? "var(--down)" : "var(--neu)";
       var days = nx ? Math.max(0, Math.round((Date.parse(dkey(nx.t)) - Date.parse(dkey(now()))) / 86400000)) : 0;   // giorni di calendario
-      h += "<tr><td><b>" + esc(x.bank) + '</b> <span class="cur" style="color:var(--muted)">' + x.c + "</span></td>" +
+      h += "<tr><td>" + sym(x.c, true) + "<b>" + esc(x.bank) + '</b> <span class="cur" style="color:var(--muted)">' + x.c + "</span></td>" +
         '<td class="mono"><b>' + (it(x.rate) || "—") + "</b></td>" +
         '<td class="mono" style="color:' + (x.move ? (x.move.bp > 0 ? "var(--up)" : "var(--down)") : "var(--muted)") + '">' + esc(x.move ? moveText(x.move) : "—") + "</td>" +
         '<td class="mono">' + (nx ? dm(nx.t) + ' <span style="color:var(--muted)">· ' + (days ? days + "g" : "oggi") + "</span>" : "—") + "</td>" +
@@ -668,7 +701,7 @@ table.cbt .r { text-align: right }
   function renderInfo() {
     var h = '<table class="cbt"><thead><tr><th>Valuta</th><th class="r">Tassi</th><th class="r">Sorprese</th><th class="r">Punteggio</th><th>Bias</th></tr></thead><tbody>';
     D.ccy.slice().sort(function (a, b) { return b.score - a.score; }).forEach(function (x) {
-      h += '<tr><td class="cur">' + x.c + '</td><td class="r mono">' + num(x.policy) + '</td><td class="r mono">' + num(x.surprise) + '</td><td class="r mono"><b>' + num(x.score) +
+      h += '<tr><td class="cur">' + sym(x.c, true) + x.c + '</td><td class="r mono">' + num(x.policy) + '</td><td class="r mono">' + num(x.surprise) + '</td><td class="r mono"><b>' + num(x.score) +
         '</b></td><td><span class="bias ' + x.bias + '">' + x.bias + "</span></td></tr>";
     });
     h += '</tbody></table><div class="info"><h4>Come si calcola</h4><ul>' +
