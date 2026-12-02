@@ -205,6 +205,21 @@ td.act.pos { color: var(--up) !important; font-weight: 700 } td.act.neg { color:
 .vi .imp2 { font-size: 11.5px; color: var(--muted); margin: -2px 0 6px }
 .vn-list { padding: 10px; display: grid; gap: 8px }
 .tab .tdot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); margin-left: -2px }
+/* news sugli EA (02/12/2026): una scheda per news ad alto impatto delle prossime 48 ore, con gli EA esposti */
+.ea-list { padding: 10px; display: grid; gap: 8px }
+.ea-ev { border: 1px solid var(--line2); background: var(--panel2); border-radius: 11px; padding: 9px 12px }
+.ea-ev.hot { border-left: 3px solid var(--warn) }
+.ea-ev .h { display: flex; align-items: center; gap: 8px; font-size: 12.5px }
+.ea-ev .h .w { font: 600 11.5px var(--mono); color: var(--fg2); white-space: nowrap }
+.ea-ev .h .eta { margin-left: auto; font: 600 11px var(--mono); color: var(--accent); white-space: nowrap }
+.ea-ev .h .nm { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.ea-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px }
+.eachip { display: inline-flex; align-items: center; gap: 5px; font: 600 11px var(--mono); padding: 2px 7px; border-radius: 6px;
+  background: var(--neubg); color: var(--fg2) }
+.eachip.open { background: var(--warnbg); color: var(--warn) }
+.eachip.mute { opacity: .6 }
+.eaflag { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; font: 700 10px var(--mono); color: var(--warn);
+  background: var(--warnbg); border-radius: 4px; padding: 1px 5px; vertical-align: 1px }
 .tab .tdot[hidden] { display: none }
 .cc .vflag { display: inline-flex; color: var(--warn); margin-left: -2px }
 .th .h { display: flex; align-items: center; gap: 8px }
@@ -262,6 +277,9 @@ td.act.pos { color: var(--up) !important; font-weight: 700 } td.act.neg { color:
 table.cbt { width: 100%; border-collapse: collapse; font-size: 12px }
 table.cbt th { text-align: left; font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; padding: 9px 12px; background: var(--panel2) }
 table.cbt td { padding: 9px 12px; border-top: 1px solid var(--line2) }
+/* intestazioni e celle su una riga (02/12/2026, segnalazione di Marco: andavano a capo); se non ci sta, scorre */
+table.cbt th, table.cbt td { white-space: nowrap; vertical-align: middle }
+table.cbt th { padding: 9px 10px } table.cbt td { padding: 9px 10px }
 table.cbt .r { text-align: right }
 .prob { display: flex; align-items: center; gap: 8px }
 .prob .bar { flex: 1; height: 6px; border-radius: 3px; background: var(--line2); overflow: hidden; min-width: 60px }
@@ -342,6 +360,7 @@ table.cbt .r { text-align: right }
   <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
   <symbol id="i-ship" viewBox="0 0 24 24"><path d="M3 17l2 3h14l2-3H3zM6 17V9h12v8M12 9V4M9 4h6"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
   <symbol id="i-down2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
@@ -401,8 +420,9 @@ table.cbt .r { text-align: right }
     <section class="panel p3">
       <div class="tabs">
         <button class="tab on" data-t="wk"><svg class="i s"><use href="#i-cal"/></svg>Settimana</button>
+        <button class="tab" data-t="ea" id="tabea"><svg class="i s"><use href="#i-alert"/></svg>EA<span class="tdot" hidden></span></button>
         <button class="tab" data-t="vn" id="tabvn"><svg class="i s"><use href="#i-bolt"/></svg>Volatility<span class="tdot" hidden></span></button>
-        <button class="tab" data-t="cb"><svg class="i s"><use href="#i-bank"/></svg>Banche centrali</button>
+        <button class="tab" data-t="cb"><svg class="i s"><use href="#i-bank"/></svg>Banche</button>
         <button class="tab" data-t="dv"><svg class="i s"><use href="#i-scale"/></svg>Divergenze</button>
         <button class="tab" data-t="in"><svg class="i s"><use href="#i-info"/></svg>Bias</button>
       </div>
@@ -412,6 +432,7 @@ table.cbt .r { text-align: right }
         <div class="tabpane" id="t-dv"></div>
         <div class="tabpane" id="t-in"></div>
         <div class="tabpane" id="t-vn"></div>
+        <div class="tabpane" id="t-ea"></div>
       </div>
     </section>
   </div>
@@ -576,7 +597,7 @@ table.cbt .r { text-align: right }
     $("stamp").textContent = "dati " + hm(d.made);
     $("stamp").title = "Calendario letto alle " + (d.cal ? hm(d.cal) : "—") + (d.ai ? " · temi e driver delle " + hm(d.ai) + " (" + (d.ai_by || "AI") + ")" : "") +
       " · la pagina si aggiorna da sola ogni 5 minuti";
-    renderCcy(); renderToday(); renderWeek(); renderCB(); renderDiv(); renderInfo(); renderThemes(); renderVnow(); renderNext();
+    renderCcy(); renderToday(); renderWeek(); renderCB(); renderDiv(); renderInfo(); renderThemes(); renderVnow(); renderEA(); renderNext();
   }
 
   function renderCcy() {
@@ -641,7 +662,7 @@ table.cbt .r { text-align: right }
       var st = past ? (e.a ? '<span class="done" title="Uscito">' + ic("i-check") + "</span>" : '<span class="done" title="Senza dato o in attesa">' + ic("i-clock") + "</span>")
                     : '<span class="eta">' + eta(e.t) + "</span>";
       h += '<tr class="' + cls + '"><td class="mono">' + hm(e.t) + "</td><td>" + impHtml(e.i) + '</td><td class="cur">' + e.c + "</td>" +
-        '<td class="ttl">' + esc(e.n) + (e.t1 ? '<span class="t1">T1</span>' : "") + "</td>" +
+        '<td class="ttl">' + esc(e.n) + (e.t1 ? '<span class="t1">T1</span>' : "") + (past ? "" : eaFlag(e.c)) + "</td>" +
         '<td class="r mono act ' + (e.bw === 1 ? "pos" : e.bw === 2 ? "neg" : "") + '">' + (it(e.a) || "—") + '</td><td class="r mono">' + (it(e.f) || "—") +
         '</td><td class="r mono">' + (it(e.p) || "—") + '</td><td class="r">' + st + "</td></tr>";
     });
@@ -663,7 +684,7 @@ table.cbt .r { text-align: right }
         var right = upcoming ? (nx && e.t === nx.t ? '<span class="eta">' + eta(e.t) + "</span>" : '<span class="fc">' + (e.f ? "prev. " + it(e.f) : "") + "</span>")
                              : '<span class="v ' + (e.bw === 1 ? "pos" : e.bw === 2 ? "neg" : "flat") + '">' + (it(e.a) || "") + "</span>";
         h += '<div class="wk' + cls + '"><span class="t">' + hm(e.t) + "</span>" + impHtml(e.i) + '<span class="cur">' + e.c + "</span>" +
-          '<span class="n" title="' + esc(e.n) + (e.f ? " · previsto " + it(e.f) : "") + '">' + esc(e.n) + (e.t1 ? '<span class="t1">T1</span>' : "") + "</span>" + right + "</div>";
+          '<span class="n" title="' + esc(e.n) + (e.f ? " · previsto " + it(e.f) : "") + '">' + esc(e.n) + (e.t1 ? '<span class="t1">T1</span>' : "") + (upcoming ? eaFlag(e.c) : "") + "</span>" + right + "</div>";
       });
     });
     return h;
@@ -687,7 +708,7 @@ table.cbt .r { text-align: right }
 
   function renderCB() {
     var rows = D.ccy.slice().sort(function (a, b) { return (a.next ? a.next.t : 9e12) - (b.next ? b.next.t : 9e12); });
-    var h = '<table class="cbt"><thead><tr><th>Banca</th><th>Tasso</th><th>Ultima mossa</th><th>Prossima riunione</th><th>Attesa</th></tr></thead><tbody>';
+    var h = '<table class="cbt"><thead><tr><th>Banca</th><th>Tasso</th><th>Ultima mossa</th><th>Riunione</th><th>Attesa</th></tr></thead><tbody>';
     rows.forEach(function (x) {
       var nx = x.next, col = nx && nx.exp === "up" ? "var(--up)" : nx && nx.exp === "down" ? "var(--down)" : "var(--neu)";
       var days = nx ? Math.max(0, Math.round((Date.parse(dkey(nx.t)) - Date.parse(dkey(now()))) / 86400000)) : 0;   // giorni di calendario
@@ -695,7 +716,7 @@ table.cbt .r { text-align: right }
         '<td class="mono"><b>' + (it(x.rate) || "—") + "</b></td>" +
         '<td class="mono" style="color:' + (x.move ? (x.move.bp > 0 ? "var(--up)" : "var(--down)") : "var(--muted)") + '">' + esc(x.move ? moveText(x.move) : "—") + "</td>" +
         '<td class="mono">' + (nx ? dm(nx.t) + ' <span style="color:var(--muted)">· ' + (days ? days + "g" : "oggi") + "</span>" : "—") + "</td>" +
-        '<td><span style="color:' + col + ';display:inline-flex;align-items:center;gap:5px">' + (nx && nx.exp ? ic(MV[nx.exp]) + EXP[nx.exp].replace("atteso ", "") + (nx.f ? ' <span class="mono" style="color:var(--muted)">' + it(nx.f) + "</span>" : "") : '<span style="color:var(--muted)">previsione non ancora uscita</span>') + "</span></td></tr>";
+        '<td><span style="color:' + col + ';display:inline-flex;align-items:center;gap:5px">' + (nx && nx.exp ? ic(MV[nx.exp]) + EXP[nx.exp].replace("atteso ", "") + (nx.f ? ' <span class="mono" style="color:var(--muted)">' + it(nx.f) + "</span>" : "") : '<span style="color:var(--muted)">non ancora nota</span>') + "</span></td></tr>";
     });
     $("t-cb").innerHTML = h + '</tbody></table><div class="hint">Tasso e previsione dal calendario di Forex Factory. La previsione di una riunione compare di solito nella settimana prima.</div>';
   }
@@ -740,12 +761,63 @@ table.cbt .r { text-align: right }
     var h = vnHits(c);
     return h.length ? '<span class="vflag" title="Volatility Now ' + esc(when(h[0].t)) + ": " + esc(h[0].titolo) + '">' + ic("i-bolt") + "</span>" : "";
   }
+  // ---- news sugli EA (02/12/2026, punto 1 dello studio): le news ad alto impatto delle prossime 48 ore e gli EA
+  // esposti, cioe' con gambe aperte o con il trading acceso, su una coppia con quella valuta. Dati senza importi.
+  var IDX = { US500: "USD", USTEC: "USD", US30: "USD", US2000: "USD", DE40: "EUR", UK100: "GBP", JP225: "JPY", AUS200: "AUD" };
+  var CCY8 = ["USD", "EUR", "GBP", "JPY", "CHF", "AUD", "NZD", "CAD"];
+  function eaCcys(s) {
+    s = String(s || "").toUpperCase();
+    var out = CCY8.filter(function (c) { return s.indexOf(c) >= 0; });
+    Object.keys(IDX).forEach(function (k) { if (s.indexOf(k) === 0 && out.indexOf(IDX[k]) < 0) out.push(IDX[k]); });
+    return out;
+  }
+  function exposed(c) {
+    return (D.eas || []).filter(function (x) { return (x.legs > 0 || x.on) && eaCcys(x.sym).indexOf(c) >= 0; })
+      .sort(function (a, b) { return b.legs - a.legs || a.ea.localeCompare(b.ea); });
+  }
+  function eaFlag(c) {
+    var o = exposed(c).filter(function (x) { return x.legs > 0; });
+    if (!o.length) return "";
+    return '<span class="eaflag" title="EA con gambe aperte: ' + esc(o.map(function (x) { return x.ea + " " + x.legs; }).join(", ")) + '">' +
+      ic("i-alert") + o.length + "</span>";
+  }
+  function renderEA() {
+    var el = $("t-ea"), n = now(), hot24 = false;
+    if (!D.eas) { el.innerHTML = '<div class="empty">EA non disponibili: serve il bot aggiornato.</div>'; return; }
+    var evs = D.events.filter(function (e) { return e.i === "h" && e.t > n - 900 && e.t < n + 48 * 3600; });
+    var h = "", shown = 0, quiet = 0;
+    evs.forEach(function (e) {
+      var ex = exposed(e.c);
+      if (!ex.length) { quiet++; return; }
+      shown++;
+      var open = ex.some(function (x) { return x.legs > 0; });
+      if (open && e.t < n + 24 * 3600) hot24 = true;
+      h += '<div class="ea-ev' + (open ? " hot" : "") + '"><div class="h">' + sym(e.c, true) + '<span class="w">' + esc(when(e.t)) + "</span>" +
+        '<span class="nm" title="' + esc(e.n) + '">' + esc(e.n) + (e.t1 ? '<span class="t1">T1</span>' : "") + "</span>" +
+        '<span class="eta">' + (e.t > n ? eta(e.t) : "ora") + "</span></div><div class=\"ea-chips\">" +
+        ex.map(function (x) {
+          var txt = x.ea + (x.legs ? " · " + x.legs + (x.legs === 1 ? " gamba" : " gambe") : " · " + (x.od ? "OD" : "attivo"));
+          return '<span class="eachip' + (x.legs ? " open" : "") + (x.alive ? "" : " mute") + '" title="' +
+            (x.alive ? (x.legs ? "Gambe aperte dell'EA" : "Trading acceso, nessuna gamba aperta") : "L'EA non risponde") + '">' + esc(txt) + "</span>";
+        }).join("") + "</div></div>";
+    });
+    document.querySelector("#tabea .tdot").hidden = !hot24;
+    $("tabea").title = hot24 ? "EA con gambe aperte e una news ad alto impatto nelle prossime 24 ore" : "News ad alto impatto sugli EA";
+    var hint = '<div class="hint">News ad alto impatto delle prossime 48 ore sulle coppie degli EA con gambe aperte ' +
+      '(in giallo) o con il trading acceso.' + (quiet ? " " + quiet + (quiet === 1 ? " news non tocca" : " news non toccano") + " nessun EA." : "") + "</div>";
+    el.innerHTML = hint + (shown ? '<div class="ea-list">' + h + "</div>" :
+      '<div class="empty">Nessuna news ad alto impatto sugli EA nelle prossime 48 ore.</div>');
+  }
+
   function renderVnow() {
     var v = D.vnow || [], el = $("t-vn");
     var recent = v.some(function (x) { return now() - x.t < 3 * 3600; });
     document.querySelector("#tabvn .tdot").hidden = !recent;
     $("tabvn").title = recent ? "Una Volatility Now nelle ultime 3 ore" : "Le ultime 3 Volatility Now";
-    var h = '<div class="hint">' + (D.vnow_on ? "Le ultime 3 Volatility Now; tutte le altre sono sul canale news." :
+    // senza la chiave il bot e' di prima (non manda le Volatility Now): non e' "spento"
+    var h = '<div class="hint">' + (D.vnow_on === undefined ? "Il bot non manda ancora le Volatility Now: servono " +
+      "fl444_bot.py, fl444_macro.py e fl444_ffvol.py nuovi sulla VPS e il riavvio del bot." :
+      D.vnow_on ? "Le ultime 3 Volatility Now; tutte le altre sono sul canale news." :
       "Volatility Now è spento (FFVOL_ENABLED).") + "</div>";
     if (!v.length) { el.innerHTML = h + (D.vnow_on ? '<div class="empty">Nessuna Volatility Now recente.</div>' : ""); return; }
     el.innerHTML = h + '<div class="vn-list">' + v.map(function (x, i) {
@@ -835,7 +907,7 @@ table.cbt .r { text-align: right }
     if (D) renderNext();
   }
   setInterval(tick, 1000);
-  setInterval(function () { renderSess(); if (D) { renderToday(); renderWeek(); } }, 60000);
+  setInterval(function () { renderSess(); if (D) { renderToday(); renderWeek(); renderEA(); } }, 60000);
   setInterval(load, RELOAD_MS);
   document.addEventListener("visibilitychange", function () {
     if (!document.hidden && Date.now() - loadedAt > RELOAD_MS) load();
