@@ -575,8 +575,9 @@ table.cbt .r { text-align: right }
     var evs = D.events.filter(function (e) { return dkey(e.t) === k; });
     var nx = nextEvent(), tb = document.querySelector("#today tbody"), h = "", lined = false;
     var long = fmtLong.format(new Date(keyTime(k) * 1000));
-    $("daytitle").textContent = isToday ? "Oggi" : long.charAt(0).toUpperCase() + long.slice(1);
-    $("todaysub").textContent = (isToday ? long : k < dkey(n) ? "già passato" : "in arrivo") + " · impatto alto e medio";
+    var day = long.charAt(0).toUpperCase() + long.slice(1);
+    $("daytitle").textContent = isToday ? "Oggi " + day : day;          // "Oggi Mercoledì 02/12" (richiesta di Marco)
+    $("todaysub").textContent = (isToday ? "" : k < dkey(n) ? "già passato · " : "in arrivo · ") + "impatto alto e medio";
     $("dprev").disabled = i <= 0;
     $("dnext").disabled = i >= L.length - 1;
     $("dtoday").classList.toggle("on", isToday);
