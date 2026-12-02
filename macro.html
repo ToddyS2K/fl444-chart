@@ -205,7 +205,11 @@ td.act.pos { color: var(--up) !important; font-weight: 700 } td.act.neg { color:
 .vi .imp2 { font-size: 11.5px; color: var(--muted); margin: -2px 0 6px }
 .vn-list { padding: 10px; display: grid; gap: 8px }
 .tab .tdot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); margin-left: -2px }
-/* news sugli EA (02/12/2026): una scheda per news ad alto impatto delle prossime 48 ore, con gli EA esposti */
+.tab.warn, .tab.warn:hover { color: var(--warn) } .tab.warn.on { background: var(--warnbg) }
+.tab.alarm, .tab.alarm:hover { color: var(--med) } .tab.alarm.on { background: color-mix(in srgb, var(--med) 14%, transparent) }
+.tab.alarm .tdot { background: var(--med); animation: tdpulse 1.6s ease-in-out infinite }
+@keyframes tdpulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--med) 60%, transparent) } 50% { box-shadow: 0 0 0 5px transparent } }
+/* news sugli EA (02/12/2026): una scheda per news ad alto impatto ancora da uscire in settimana, con gli EA esposti */
 .ea-list { padding: 10px; display: grid; gap: 8px }
 .ea-ev { border: 1px solid var(--line2); background: var(--panel2); border-radius: 11px; padding: 9px 12px }
 .ea-ev.hot { border-left: 3px solid var(--warn) }
@@ -712,11 +716,18 @@ table.cbt .r { text-align: right }
     rows.forEach(function (x) {
       var nx = x.next, col = nx && nx.exp === "up" ? "var(--up)" : nx && nx.exp === "down" ? "var(--down)" : "var(--neu)";
       var days = nx ? Math.max(0, Math.round((Date.parse(dkey(nx.t)) - Date.parse(dkey(now()))) / 86400000)) : 0;   // giorni di calendario
+      // 02/12/2026 (richiesta di Marco: icone colorate come nel calendario): mossa con la freccia verde o rossa, riunione
+      // con il calendario blu entro 7 giorni (arancio entro 2, come le news vicine), attesa con la sua freccia o l'orologio
+      var mvCol = x.move ? (x.move.bp > 0 ? "var(--up)" : "var(--down)") : "var(--muted)";
+      var meetCol = !nx ? "var(--muted)" : days <= 2 ? "var(--med)" : days <= 7 ? "var(--accent)" : "var(--muted)";
+      var cell = 'style="display:inline-flex;align-items:center;gap:6px;color:';
       h += "<tr><td>" + sym(x.c, true) + "<b>" + esc(x.bank) + '</b> <span class="cur" style="color:var(--muted)">' + x.c + "</span></td>" +
         '<td class="mono"><b>' + (it(x.rate) || "—") + "</b></td>" +
-        '<td class="mono" style="color:' + (x.move ? (x.move.bp > 0 ? "var(--up)" : "var(--down)") : "var(--muted)") + '">' + esc(x.move ? moveText(x.move) : "—") + "</td>" +
-        '<td class="mono">' + (nx ? dm(nx.t) + ' <span style="color:var(--muted)">· ' + (days ? days + "g" : "oggi") + "</span>" : "—") + "</td>" +
-        '<td><span style="color:' + col + ';display:inline-flex;align-items:center;gap:5px">' + (nx && nx.exp ? ic(MV[nx.exp]) + EXP[nx.exp].replace("atteso ", "") + (nx.f ? ' <span class="mono" style="color:var(--muted)">' + it(nx.f) + "</span>" : "") : '<span style="color:var(--muted)">non ancora nota</span>') + "</span></td></tr>";
+        '<td class="mono"><span ' + cell + mvCol + '">' + (x.move ? ic(x.move.bp > 0 ? "i-up" : "i-down") + esc(moveText(x.move)) : ic("i-flat") + "—") + "</span></td>" +
+        '<td class="mono"><span ' + cell + meetCol + '">' + ic("i-cal") + '<span style="color:var(--fg)">' + (nx ? dm(nx.t) : "—") + "</span>" +
+        (nx ? '<span style="color:var(--muted)">· ' + (days ? days + "g" : "oggi") + "</span>" : "") + "</span></td>" +
+        "<td><span " + cell + col + '">' + (nx && nx.exp ? ic(MV[nx.exp]) + EXP[nx.exp].replace("atteso ", "") + (nx.f ? ' <span class="mono" style="color:var(--muted)">' + it(nx.f) + "</span>" : "")
+          : ic("i-clock") + '<span style="color:var(--muted)">non ancora nota</span>') + "</span></td></tr>";
     });
     $("t-cb").innerHTML = h + '</tbody></table><div class="hint">Tasso e previsione dal calendario di Forex Factory. La previsione di una riunione compare di solito nella settimana prima.</div>';
   }
@@ -761,7 +772,7 @@ table.cbt .r { text-align: right }
     var h = vnHits(c);
     return h.length ? '<span class="vflag" title="Volatility Now ' + esc(when(h[0].t)) + ": " + esc(h[0].titolo) + '">' + ic("i-bolt") + "</span>" : "";
   }
-  // ---- news sugli EA (02/12/2026, punto 1 dello studio): le news ad alto impatto delle prossime 48 ore e gli EA
+  // ---- news sugli EA (02/12/2026, punto 1 dello studio): le news ad alto impatto ancora da uscire in settimana (prima le prossime 48 ore) e gli EA
   // esposti, cioe' con gambe aperte o con il trading acceso, su una coppia con quella valuta. Dati senza importi.
   var IDX = { US500: "USD", USTEC: "USD", US30: "USD", US2000: "USD", DE40: "EUR", UK100: "GBP", JP225: "JPY", AUS200: "AUD" };
   var CCY8 = ["USD", "EUR", "GBP", "JPY", "CHF", "AUD", "NZD", "CAD"];
@@ -782,18 +793,26 @@ table.cbt .r { text-align: right }
       ic("i-alert") + o.length + "</span>";
   }
   function renderEA() {
-    var el = $("t-ea"), n = now(), hot24 = false;
+    var el = $("t-ea"), n = now(), level = 0;   // 0 niente, 1 gambe aperte e una news in arrivo, 2 entro 2 ore
     if (!D.eas) { el.innerHTML = '<div class="empty">EA non disponibili: serve il bot aggiornato.</div>'; return; }
-    var evs = D.events.filter(function (e) { return e.i === "h" && e.t > n - 900 && e.t < n + 48 * 3600; });
+    // le news della stessa valuta alla stessa ora in una scheda sola (02/12/2026: NFP, disoccupazione e salari)
+    var groups = [], key = {};
+    D.events.forEach(function (e) {
+      if (e.i !== "h" || e.t <= n - 900) return;   // tutte quelle in arrivo della settimana (richiesta di Marco)
+      var k = e.t + "|" + e.c;
+      if (!key[k]) { key[k] = { t: e.t, c: e.c, names: [], t1: false }; groups.push(key[k]); }
+      key[k].names.push(e.n); key[k].t1 = key[k].t1 || e.t1;
+    });
     var h = "", shown = 0, quiet = 0;
-    evs.forEach(function (e) {
+    groups.forEach(function (e) {
       var ex = exposed(e.c);
       if (!ex.length) { quiet++; return; }
       shown++;
       var open = ex.some(function (x) { return x.legs > 0; });
-      if (open && e.t < n + 24 * 3600) hot24 = true;
+      if (open) level = Math.max(level, e.t < n + 2 * 3600 ? 2 : 1);
+      var names = e.names.join(" · ");
       h += '<div class="ea-ev' + (open ? " hot" : "") + '"><div class="h">' + sym(e.c, true) + '<span class="w">' + esc(when(e.t)) + "</span>" +
-        '<span class="nm" title="' + esc(e.n) + '">' + esc(e.n) + (e.t1 ? '<span class="t1">T1</span>' : "") + "</span>" +
+        '<span class="nm" title="' + esc(names) + '">' + esc(names) + (e.t1 ? '<span class="t1">T1</span>' : "") + "</span>" +
         '<span class="eta">' + (e.t > n ? eta(e.t) : "ora") + "</span></div><div class=\"ea-chips\">" +
         ex.map(function (x) {
           var txt = x.ea + (x.legs ? " · " + x.legs + (x.legs === 1 ? " gamba" : " gambe") : " · " + (x.od ? "OD" : "attivo"));
@@ -801,12 +820,17 @@ table.cbt .r { text-align: right }
             (x.alive ? (x.legs ? "Gambe aperte dell'EA" : "Trading acceso, nessuna gamba aperta") : "L'EA non risponde") + '">' + esc(txt) + "</span>";
         }).join("") + "</div></div>";
     });
-    document.querySelector("#tabea .tdot").hidden = !hot24;
-    $("tabea").title = hot24 ? "EA con gambe aperte e una news ad alto impatto nelle prossime 24 ore" : "News ad alto impatto sugli EA";
-    var hint = '<div class="hint">News ad alto impatto delle prossime 48 ore sulle coppie degli EA con gambe aperte ' +
+    // la tab si colora (02/12/2026, richiesta di Marco): gialla con il pallino ogni volta che un EA con gambe aperte ha una news in arrivo, arancio
+    // con il pallino che pulsa entro 2 ore
+    document.querySelector("#tabea .tdot").hidden = !level;
+    $("tabea").classList.toggle("warn", level === 1);
+    $("tabea").classList.toggle("alarm", level === 2);
+    $("tabea").title = level === 2 ? "EA con gambe aperte e una news ad alto impatto entro 2 ore" :
+      level === 1 ? "EA con gambe aperte e una news ad alto impatto in arrivo" : "News ad alto impatto sugli EA";
+    var hint = '<div class="hint">News ad alto impatto in arrivo questa settimana sulle coppie degli EA con gambe aperte ' +
       '(in giallo) o con il trading acceso.' + (quiet ? " " + quiet + (quiet === 1 ? " news non tocca" : " news non toccano") + " nessun EA." : "") + "</div>";
     el.innerHTML = hint + (shown ? '<div class="ea-list">' + h + "</div>" :
-      '<div class="empty">Nessuna news ad alto impatto sugli EA nelle prossime 48 ore.</div>');
+      '<div class="empty">Nessuna news ad alto impatto in arrivo sugli EA questa settimana.</div>');
   }
 
   function renderVnow() {
