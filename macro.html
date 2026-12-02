@@ -62,6 +62,9 @@ svg.i.s { width: 13px; height: 13px }
 
 /* app a tutto schermo: su Full HD nessuno scorrimento */
 .app { height: 100vh; display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 12px; padding: 0 18px 16px; max-width: 1920px; margin: 0 auto }
+/* a schermo intero in Telegram: sotto la barra di sistema e i pulsanti di Telegram (variabili messe dalla Mini App) */
+body { padding-top: calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)); box-sizing: border-box }
+body .app { height: calc(100vh - var(--tg-safe-area-inset-top, 0px) - var(--tg-content-safe-area-inset-top, 0px)) }
 
 /* barra in alto */
 .top { display: flex; align-items: center; gap: 18px; padding: 12px 2px 0; flex-wrap: wrap }
@@ -97,10 +100,11 @@ svg.i.s { width: 13px; height: 13px }
 
 
 /* selettore del tema */
-.theme { display: inline-flex; padding: 3px; gap: 2px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line) }
-.theme button { width: 30px; height: 26px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); cursor: pointer; display: grid; place-items: center }
-.theme button:hover { color: var(--fg) }
-.theme button.on { background: var(--accbg); color: var(--accent) }
+.fullbtn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--fg2);
+  cursor: pointer; display: grid; place-items: center; box-shadow: var(--shadow); transition: color .15s, border-color .15s }
+.fullbtn:hover { color: var(--accent); border-color: var(--accent) }
+.fullbtn.on { color: var(--accent); background: var(--accbg) }
+.fullbtn[hidden] { display: none }
 
 /* valute */
 .ccy { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px }
@@ -196,6 +200,27 @@ td.act.pos { color: var(--up) !important; font-weight: 700 } td.act.neg { color:
 /* settimana */
 .wk-day { padding: 8px 14px 4px; font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; position: sticky; top: 0; background: var(--panel); z-index: 1 }
 .wk-day.today { color: var(--accent) }
+.wk-day.go { cursor: pointer } .wk-day.go:hover span:first-child { color: var(--accent) }
+.wk-sec { display: flex; align-items: center; gap: 8px; padding: 12px 14px 4px; font-size: 11px; font-weight: 800; letter-spacing: .7px;
+  text-transform: uppercase; color: var(--fg) }
+.wk-sec .n { margin-left: auto; color: var(--muted); font-weight: 700 }
+.wk-sec .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accbg) }
+.wk.nx { background: var(--accbg); box-shadow: inset 3px 0 0 var(--accent) }
+.wk .eta { font: 600 11px var(--mono); color: var(--accent); white-space: nowrap }
+.wk .fc { font: 500 11px var(--mono); color: var(--muted); white-space: nowrap }
+.wk-toggle { display: flex; align-items: center; gap: 8px; width: calc(100% - 20px); margin: 10px; padding: 8px 12px; border: 1px dashed var(--line);
+  border-radius: 9px; background: transparent; color: var(--fg2); font: 600 12px var(--font); cursor: pointer }
+.wk-toggle:hover { color: var(--accent); border-color: var(--accent) }
+.wk-toggle svg { transition: transform .15s } .wk-toggle.open svg { transform: rotate(180deg) }
+.wk-toggle .n { margin-left: auto; color: var(--muted) }
+.wk-past .wk { opacity: .75 }
+/* navigazione dei giorni nel pannello Oggi */
+.daynav { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel2) }
+.daynav button { height: 24px; min-width: 26px; border: 0; border-radius: 7px; background: transparent; color: var(--fg2); cursor: pointer;
+  display: grid; place-items: center; font: 700 11.5px var(--font); padding: 0 6px }
+.daynav button:hover:not(:disabled) { color: var(--accent); background: var(--accbg) }
+.daynav button:disabled { opacity: .3; cursor: default }
+.daynav .lbl.on { color: var(--accent); background: var(--accbg) }
 .wk { display: grid; grid-template-columns: 44px 22px 34px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 5px 14px; font-size: 12px }
 .wk .t { font: 500 11px var(--mono); color: var(--muted) }
 .wk .n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
@@ -232,7 +257,7 @@ table.cbt .r { text-align: right }
 
 /* schermi piu' piccoli: si scorre */
 @media (max-width: 1500px) {
-  .app { height: auto; min-height: 100vh }
+  body .app { height: auto; min-height: 100vh }
   .ccy { grid-template-columns: repeat(4, minmax(0, 1fr)) }
   .main { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) }
   .main .p3 { grid-column: 1 / -1 }
@@ -278,9 +303,11 @@ table.cbt .r { text-align: right }
   <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
   <symbol id="i-ship" viewBox="0 0 24 24"><path d="M3 17l2 3h14l2-3H3zM6 17V9h12v8M12 9V4M9 4h6"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
-  <symbol id="i-auto" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-down2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
 </svg>
 
@@ -301,11 +328,7 @@ table.cbt .r { text-align: right }
       <div><small>Prossima news</small><b id="nextname"></b></div>
       <span class="cd" id="cd"></span>
     </div>
-    <div class="theme" id="theme" title="Tema">
-      <button data-m="auto" title="Come il dispositivo"><svg class="i s"><use href="#i-auto"/></svg></button>
-      <button data-m="light" title="Chiaro"><svg class="i s"><use href="#i-sun"/></svg></button>
-      <button data-m="dark" title="Scuro"><svg class="i s"><use href="#i-moon"/></svg></button>
-    </div>
+    <button class="fullbtn" id="full" hidden></button>
     <div class="clock"><b id="clock">--:--</b><span id="stamp">ora italiana</span></div>
   </div>
 
@@ -315,8 +338,13 @@ table.cbt .r { text-align: right }
 
   <div class="main">
     <section class="panel">
-      <div class="ph"><svg class="i ic"><use href="#i-news"/></svg><span class="t">Oggi</span><span class="sub" id="todaysub"></span>
-        <div class="r"><span class="flt" id="flt"><span id="fcur"></span><button title="Togli il filtro" id="fx"><svg class="i s"><use href="#i-x"/></svg></button></span></div></div>
+      <div class="ph"><svg class="i ic"><use href="#i-news"/></svg><span class="t" id="daytitle">Oggi</span><span class="sub" id="todaysub"></span>
+        <div class="r"><span class="flt" id="flt"><span id="fcur"></span><button title="Togli il filtro" id="fx"><svg class="i s"><use href="#i-x"/></svg></button></span>
+          <div class="daynav">
+            <button id="dprev" title="Giorno prima"><svg class="i s"><use href="#i-left"/></svg></button>
+            <button id="dtoday" class="lbl" title="Torna a oggi">Oggi</button>
+            <button id="dnext" title="Giorno dopo"><svg class="i s"><use href="#i-right"/></svg></button>
+          </div></div></div>
       <div class="pb">
         <table class="ev" id="today">
           <thead><tr><th>Ora</th><th></th><th>Val.</th><th>Evento</th><th class="r">Attuale</th><th class="r">Previsto</th><th class="r">Prec.</th><th class="r">Stato</th></tr></thead>
@@ -383,23 +411,44 @@ table.cbt .r { text-align: right }
   }
   function eta(t) {
     var s = Math.max(0, Math.round(t - now())), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+    if (h >= 24) return Math.floor(h / 24) + "g " + (h % 24) + "h";
     return h ? h + "h " + (m < 10 ? "0" : "") + m + "m" : m + "m";
   }
 
-  // ---------------------------------------------------------------- tema
-  function setTheme(m) {
-    var eff = m;
-    if (m === "auto") eff = inTg && tg.colorScheme ? tg.colorScheme : "";
-    if (eff) root.dataset.theme = eff; else delete root.dataset.theme;
-    document.querySelectorAll("#theme button").forEach(function (b) { b.classList.toggle("on", b.dataset.m === m); });
-    try { localStorage.setItem("fl444macro.theme", m); } catch (e) {}
-    themeMode = m;
+  // ---------------------------------------------------------------- tema: sempre automatico (02/12/2026, richiesta di
+  // Marco: selettore tolto). Dentro Telegram quello dell'app, fuori quello del dispositivo.
+  function setTheme() {
+    if (inTg && tg.colorScheme) root.dataset.theme = tg.colorScheme; else delete root.dataset.theme;
   }
-  var themeMode = "auto";
-  document.querySelectorAll("#theme button").forEach(function (b) { b.onclick = function () { setTheme(b.dataset.m); }; });
-  try { themeMode = localStorage.getItem("fl444macro.theme") || "auto"; } catch (e) {}
-  setTheme(themeMode);
-  if (inTg) { try { tg.onEvent("themeChanged", function () { if (themeMode === "auto") setTheme("auto"); }); } catch (e) {} }
+  setTheme();
+  if (inTg) { try { tg.onEvent("themeChanged", setTheme); } catch (e) {} }
+
+  // ---------------------------------------------------------------- schermo intero (02/12/2026, richiesta di Marco)
+  // In Telegram la Mini App a schermo intero (Bot API 8.0: requestFullscreen); fuori, quello del browser. Il pulsante
+  // c'e' solo dove si puo' usare.
+  var tgFull = inTg && tg.isVersionAtLeast && tg.isVersionAtLeast("8.0") && typeof tg.requestFullscreen === "function";
+  var docFull = !inTg && !!(root.requestFullscreen && document.exitFullscreen);
+  function isFull() { return tgFull ? !!tg.isFullscreen : !!document.fullscreenElement; }
+  function fullIcon() {
+    var b = $("full"), on = isFull();
+    b.innerHTML = ic(on ? "i-shrink" : "i-expand", "i");
+    b.title = on ? "Esci dallo schermo intero" : "Schermo intero";
+    b.classList.toggle("on", on);
+  }
+  if (tgFull || docFull) {
+    $("full").hidden = false;
+    $("full").onclick = function () {
+      try {
+        if (tgFull) { if (tg.isFullscreen) tg.exitFullscreen(); else tg.requestFullscreen(); }
+        else if (document.fullscreenElement) document.exitFullscreen(); else root.requestFullscreen();
+      } catch (e) {}
+    };
+    if (tgFull) {
+      try { tg.onEvent("fullscreenChanged", fullIcon); } catch (e) {}
+      try { tg.onEvent("fullscreenFailed", function () { showMsg("Schermo intero non disponibile qui.", true); setTimeout(function () { showMsg(""); }, 4000); }); } catch (e) {}
+    } else document.addEventListener("fullscreenchange", fullIcon);
+    fullIcon();
+  }
 
   // ---------------------------------------------------------------- dati: gist cifrato (come il grafico)
   function params() {
@@ -504,19 +553,41 @@ table.cbt .r { text-align: right }
     el.querySelectorAll(".cc").forEach(function (c) { c.onclick = function () { pick(sel === c.dataset.c ? null : c.dataset.c); }; });
   }
 
-  function todayEvents() { var k = dkey(now()); return D.events.filter(function (e) { return dkey(e.t) === k; }); }
+  // ---- pannello Oggi: un giorno alla volta, con ‹ › fra i giorni della settimana e "Oggi" per tornare (02/12/2026)
+  var dayK = null;                         // null = oggi (segue il cambio di giorno a mezzanotte)
+  var fmtLong = new Intl.DateTimeFormat("it-IT", { timeZone: TZ, weekday: "long", day: "2-digit", month: "2-digit" });
+  function shownDay() { return dayK || dkey(now()); }
+  function dayList() {
+    var s = {}; s[dkey(now())] = 1;
+    D.events.forEach(function (e) { s[dkey(e.t)] = 1; });
+    if (D.week) for (var t = D.week[0] + 86400 + 43200; t < D.week[1] - 86400; t += 86400) s[dkey(t)] = 1;   // lun-ven anche senza news
+    return Object.keys(s).sort();
+  }
+  function keyTime(k) { return Date.parse(k + "T12:00:00Z") / 1000; }
+  function goDay(k) { dayK = !k || k === dkey(now()) ? null : k; renderToday(); }
+  function stepDay(d) { var L = dayList(), i = L.indexOf(shownDay()); if (L[i + d]) goDay(L[i + d]); }
+  $("dprev").onclick = function () { stepDay(-1); };
+  $("dnext").onclick = function () { stepDay(1); };
+  $("dtoday").onclick = function () { goDay(null); };
 
   function renderToday() {
-    var evs = todayEvents(), n = now(), tb = document.querySelector("#today tbody"), h = "", lined = false, first = true;
-    $("todaysub").textContent = new Intl.DateTimeFormat("it-IT", { timeZone: TZ, weekday: "long", day: "2-digit", month: "2-digit" }).format(new Date()) + " · impatto alto e medio";
+    var k = shownDay(), isToday = k === dkey(now()), n = now(), L = dayList(), i = L.indexOf(k);
+    var evs = D.events.filter(function (e) { return dkey(e.t) === k; });
+    var nx = nextEvent(), tb = document.querySelector("#today tbody"), h = "", lined = false;
+    var long = fmtLong.format(new Date(keyTime(k) * 1000));
+    $("daytitle").textContent = isToday ? "Oggi" : long.charAt(0).toUpperCase() + long.slice(1);
+    $("todaysub").textContent = (isToday ? long : k < dkey(n) ? "già passato" : "in arrivo") + " · impatto alto e medio";
+    $("dprev").disabled = i <= 0;
+    $("dnext").disabled = i >= L.length - 1;
+    $("dtoday").classList.toggle("on", isToday);
+    $("todayempty").textContent = "Nessuna news ad alto o medio impatto " + (isToday ? "oggi." : "in questo giorno.");
     $("todayempty").hidden = evs.length > 0;
     $("today").hidden = !evs.length;
     evs.forEach(function (e) {
       var past = e.t <= n;
-      if (!past && !lined) { lined = true; h += '<tr class="nowrow"><td colspan="8"><div></div><span>' + hm(n) + "</span></td></tr>"; }
-      var cls = (past ? "past" : "") + (!past && first ? " nx" : "") + (sel && e.c !== sel ? " dim" : "");
-      if (!past) first = false;
-      var st = past ? (e.a ? '<span class="done" title="Uscito">' + ic("i-check") + "</span>" : '<span class="done" title="In attesa del dato">' + ic("i-clock") + "</span>")
+      if (isToday && !past && !lined) { lined = true; h += '<tr class="nowrow"><td colspan="8"><div></div><span>' + hm(n) + "</span></td></tr>"; }
+      var cls = (past ? "past" : "") + (nx && e.t === nx.t && !past ? " nx" : "") + (sel && e.c !== sel ? " dim" : "");
+      var st = past ? (e.a ? '<span class="done" title="Uscito">' + ic("i-check") + "</span>" : '<span class="done" title="Senza dato o in attesa">' + ic("i-clock") + "</span>")
                     : '<span class="eta">' + eta(e.t) + "</span>";
       h += '<tr class="' + cls + '"><td class="mono">' + hm(e.t) + "</td><td>" + impHtml(e.i) + '</td><td class="cur">' + e.c + "</td>" +
         '<td class="ttl">' + esc(e.n) + (e.t1 ? '<span class="t1">T1</span>' : "") + "</td>" +
@@ -526,21 +597,41 @@ table.cbt .r { text-align: right }
     tb.innerHTML = h;
   }
 
-  function renderWeek() {
-    var groups = {}, order = [];
-    D.events.forEach(function (e) { var k = dkey(e.t); if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(e); });
-    var today = dkey(now()), h = "";
+  // ---- tab Settimana (02/12/2026, richiesta di Marco): prima le news in arrivo, dalla prossima (evidenziata, con il
+  // tempo che manca); quelle gia' uscite sotto, chiuse, dalla piu' recente. Un tocco sul giorno lo apre in Oggi.
+  var showPast = false;
+  function weekRows(evs, nx, upcoming) {
+    var groups = {}, order = [], today = dkey(now()), h = "";
+    evs.forEach(function (e) { var k = dkey(e.t); if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(e); });
     order.forEach(function (k) {
-      var evs = groups[k], t0 = evs[0].t;
-      h += '<div class="wk-day' + (k === today ? " today" : "") + '"><span>' + wd(t0) + " " + dm(t0) + "</span><span>" + (k === today ? "oggi" : evs.length + (evs.length === 1 ? " evento" : " eventi")) + "</span></div>";
-      evs.forEach(function (e) {
-        var cls = (e.a ? " past" : "") + (sel && e.c !== sel ? " dim" : "");
+      var g = groups[k], t0 = g[0].t;
+      h += '<div class="wk-day go' + (k === today ? " today" : "") + '" data-k="' + k + '" title="Apri nel pannello Oggi"><span>' + (k === today ? "Oggi" : wd(t0)) + " " + dm(t0) +
+        "</span><span>" + g.length + (g.length === 1 ? " evento" : " eventi") + "</span></div>";
+      g.forEach(function (e) {
+        var cls = (upcoming ? "" : " past") + (nx && upcoming && e.t === nx.t ? " nx" : "") + (sel && e.c !== sel ? " dim" : "");
+        var right = upcoming ? (nx && e.t === nx.t ? '<span class="eta">' + eta(e.t) + "</span>" : '<span class="fc">' + (e.f ? "prev. " + it(e.f) : "") + "</span>")
+                             : '<span class="v ' + (e.bw === 1 ? "pos" : e.bw === 2 ? "neg" : "flat") + '">' + (it(e.a) || "") + "</span>";
         h += '<div class="wk' + cls + '"><span class="t">' + hm(e.t) + "</span>" + impHtml(e.i) + '<span class="cur">' + e.c + "</span>" +
-          '<span class="n" title="' + esc(e.n) + (e.f ? " · previsto " + it(e.f) : "") + '">' + esc(e.n) + (e.t1 ? '<span class="t1">T1</span>' : "") + "</span>" +
-          '<span class="v ' + (e.bw === 1 ? "pos" : e.bw === 2 ? "neg" : "flat") + '">' + (it(e.a) || "") + "</span></div>";
+          '<span class="n" title="' + esc(e.n) + (e.f ? " · previsto " + it(e.f) : "") + '">' + esc(e.n) + (e.t1 ? '<span class="t1">T1</span>' : "") + "</span>" + right + "</div>";
       });
     });
-    $("t-wk").innerHTML = h || '<div class="empty">Nessuna news ad alto o medio impatto in settimana.</div>';
+    return h;
+  }
+  function renderWeek() {
+    var n = now(), nx = nextEvent();
+    var up = D.events.filter(function (e) { return e.t > n; });
+    var past = D.events.filter(function (e) { return e.t <= n; }).sort(function (a, b) { return b.t - a.t || a.c.localeCompare(b.c); });
+    var h = '<div class="wk-sec"><span class="dot"></span>In arrivo<span class="n">' + up.length + "</span></div>";
+    h += up.length ? weekRows(up, nx, true) : '<div class="empty">Nessun\'altra news ad alto o medio impatto in settimana.</div>';
+    if (past.length) {
+      h += '<button class="wk-toggle' + (showPast ? " open" : "") + '" id="wkpast">' + ic("i-down2") + "Già uscite questa settimana" +
+        '<span class="n">' + past.length + "</span></button>";
+      if (showPast) h += '<div class="wk-past">' + weekRows(past, null, false) + "</div>";
+    }
+    $("t-wk").innerHTML = h;
+    var b = $("wkpast");
+    if (b) b.onclick = function () { showPast = !showPast; renderWeek(); };
+    $("t-wk").querySelectorAll(".wk-day.go").forEach(function (d) { d.onclick = function () { goDay(d.dataset.k); }; });
   }
 
   function renderCB() {
@@ -661,7 +752,7 @@ table.cbt .r { text-align: right }
     if (D) renderNext();
   }
   setInterval(tick, 1000);
-  setInterval(function () { renderSess(); if (D) { renderToday(); } }, 60000);
+  setInterval(function () { renderSess(); if (D) { renderToday(); renderWeek(); } }, 60000);
   setInterval(load, RELOAD_MS);
   document.addEventListener("visibilitychange", function () {
     if (!document.hidden && Date.now() - loadedAt > RELOAD_MS) load();
