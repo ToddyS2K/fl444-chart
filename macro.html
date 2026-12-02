@@ -80,6 +80,7 @@ body .app { height: calc(100vh - var(--tg-safe-area-inset-top, 0px) - var(--tg-c
   background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 4px 14px rgba(47,111,237,.35) }
 .logo b { font-size: 15px; font-weight: 800; letter-spacing: .2px }
 .logo span { display: block; font-size: 11px; color: var(--muted); font-weight: 500 }
+.logo em { font: 600 11px var(--mono); font-style: normal; color: var(--muted); margin-left: 6px } /* versione del bot (02/12/2026) */
 .pill { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px;
   font-size: 12px; font-weight: 600; background: var(--panel); border: 1px solid var(--line); color: var(--fg2) }
 .pill.ok { color: var(--up); background: var(--upbg); border-color: transparent }
@@ -416,7 +417,7 @@ table.cbt .r { text-align: right }
   <div class="top">
     <div class="logo">
       <div class="mark"><svg class="i"><use href="#i-pulse"/></svg></div>
-      <div><b>FL444 Macro Desk</b><span id="wk">—</span></div>
+      <div><b>FL444 Macro Desk<em id="ver" hidden></em></b><span id="wk">—</span></div>
     </div>
     <span class="pill" id="clima" hidden></span>
     <div class="spacer"></div>
@@ -626,6 +627,7 @@ table.cbt .r { text-align: right }
 
   function render(d) {
     D = d;
+    if (d.bot) { $("ver").textContent = "v" + d.bot; $("ver").hidden = false; }   // versione del bot (02/12/2026)
     $("wk").textContent = "Settimana " + dm(d.week[0] + 86400) + " – " + dm(d.week[1] - 86400 * 2);
     var cl = $("clima");
     if (d.clima) {
