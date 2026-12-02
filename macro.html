@@ -354,6 +354,34 @@ table.cbt .r { text-align: right }
 .th .ico { background: var(--accbg); color: var(--accent) }
 .wk .t1 { margin-left: 5px }
 .msg[hidden] { display: none }
+
+/* telefono (02/12/2026, segnalazione di Marco: tab e tabelle tagliate): niente esce di lato */
+@media (max-width: 640px) {
+  /* le sei tab su due righe da tre */
+  .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px }
+  .tab { height: 30px; font-size: 12px; padding: 0 4px }
+  /* Oggi: senza Precedente, celle strette, il nome dell'evento va a capo */
+  table.ev th, table.ev td { padding: 7px 4px; font-size: 11.5px }
+  table.ev th { font-size: 9.5px; letter-spacing: .2px }
+  table.ev .imp i { width: 3px }
+  table.ev th:nth-child(7), table.ev td:nth-child(7) { display: none }
+  table.ev td.ttl { white-space: normal }
+  table.ev th:nth-child(2), table.ev td:nth-child(2) { padding-left: 0; padding-right: 0 }
+  /* Banche e Bias: celle strette; in Banche senza la data dell'ultima mossa (resta la freccia con i punti base) */
+  table.cbt th, table.cbt td { padding: 7px 6px; font-size: 11.5px }
+  #t-cb table.cbt td:nth-child(3) .mvd { display: none }
+  #t-cb table.cbt .cur { display: none }
+  table.cbt th { letter-spacing: .2px; font-size: 10px }
+  /* Banche: "non ancora nota" solo con l'orologio (la scritta nel suggerimento) */
+  #t-cb .nn { display: none }
+  #t-cb table.cbt th, #t-cb table.cbt td { padding: 7px 4px }
+  /* Settimana: il nome della news va a capo invece di tagliarsi */
+  .wk { grid-template-columns: 40px 18px 30px minmax(0, 1fr) auto; gap: 6px; padding: 5px 10px; align-items: start }
+  .wk .n { white-space: normal; overflow: visible }
+  /* EA: ora e tempo che manca sopra, il nome sotto */
+  .ea-ev .h { flex-wrap: wrap }
+  .ea-ev .h .nm { flex-basis: 100%; order: 5; white-space: normal }
+}
 </style>
 </head>
 <body>
@@ -574,7 +602,7 @@ table.cbt .r { text-align: right }
       return decrypt(content, p.k);
     }
     if (p.u) { var t = await (await fetch(p.u, { cache: "no-store" })).text(); return p.k ? decrypt(t, p.k) : JSON.parse(t); }
-    throw new Error("indirizzo senza i dati: apri il Macro Desk dal pulsante Macro del menu del bot");
+    throw new Error("indirizzo senza i dati: apri il Macro Desk dal pulsante Desk del menu del bot");
   }
   function showMsg(text, err) {
     var m = $("msg"); m.textContent = text; m.className = "msg" + (err ? " err" : ""); m.hidden = !text;
@@ -731,11 +759,11 @@ table.cbt .r { text-align: right }
       var cell = 'style="display:inline-flex;align-items:center;gap:6px;color:';
       h += "<tr><td>" + sym(x.c, true) + "<b>" + esc(x.bank) + '</b> <span class="cur" style="color:var(--muted)">' + x.c + "</span></td>" +
         '<td class="mono"><b>' + (it(x.rate) || "—") + "</b></td>" +
-        '<td class="mono"><span ' + cell + mvCol + '">' + (x.move ? ic(x.move.bp > 0 ? "i-up" : "i-down") + esc(moveText(x.move)) : ic("i-flat") + "—") + "</span></td>" +
+        '<td class="mono"><span ' + cell + mvCol + '">' + (x.move ? ic(x.move.bp > 0 ? "i-up" : "i-down") + (x.move.bp > 0 ? "+" : "") + x.move.bp + ' pb<span class="mvd"> · ' + dm(x.move.t) + "</span>" : ic("i-flat") + "—") + "</span></td>" +
         '<td class="mono"><span ' + cell + meetCol + '">' + ic("i-cal") + '<span style="color:var(--fg)">' + (nx ? dm(nx.t) : "—") + "</span>" +
         (nx ? '<span style="color:var(--muted)">· ' + (days ? days + "g" : "oggi") + "</span>" : "") + "</span></td>" +
         "<td><span " + cell + col + '">' + (nx && nx.exp ? ic(MV[nx.exp]) + EXP[nx.exp].replace("atteso ", "") + (nx.f ? ' <span class="mono" style="color:var(--muted)">' + it(nx.f) + "</span>" : "")
-          : ic("i-clock") + '<span style="color:var(--muted)">non ancora nota</span>') + "</span></td></tr>";
+          : ic("i-clock") + '<span class="nn" style="color:var(--muted)">non ancora nota</span>') + "</span></td></tr>";
     });
     $("t-cb").innerHTML = h + '</tbody></table><div class="hint">Tasso e previsione dal calendario di Forex Factory. La previsione di una riunione compare di solito nella settimana prima.</div>';
   }
