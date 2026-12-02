@@ -135,7 +135,7 @@ body .app { height: calc(100vh - var(--tg-safe-area-inset-top, 0px) - var(--tg-c
 .bias { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 800; letter-spacing: .7px; padding: 3px 7px; border-radius: 6px }
 .bias.BUY { background: var(--upbg); color: var(--up) } .bias.SELL { background: var(--downbg); color: var(--down) } .bias.NEUTRAL { background: var(--neubg); color: var(--neu) }
 .rate { display: flex; align-items: baseline; gap: 6px; margin-top: 8px }
-.rate .v { font: 600 26px/1 var(--mono); letter-spacing: -.5px }
+.rate .v { font: 600 21px/1 var(--mono); letter-spacing: -.5px }   /* 02/12/2026: prima 26px (Marco: piu' piccole) */
 .rate .cb { font-size: 11px; color: var(--muted); font-weight: 600 }
 .move { display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--fg2); margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 .move .up { color: var(--up) } .move .dn { color: var(--down) } .move .eq { color: var(--neu) }
@@ -193,6 +193,20 @@ td.act.pos { color: var(--up) !important; font-weight: 700 } td.act.neg { color:
 /* temi */
 .themes { padding: 10px; display: grid; gap: 8px }
 .th { border: 1px solid var(--line2); background: var(--panel2); border-radius: 11px; padding: 10px 12px }
+/* le ultime 3 Volatility Now (02/12/2026), nella loro tab: il bordo nel colore dell'impatto */
+.vi { border: 1px solid var(--line2); border-left: 3px solid var(--med); background: var(--panel2); border-radius: 11px;
+  padding: 9px 12px; cursor: pointer }
+.vi.high { border-left-color: var(--hi) } .vi.low { border-left-color: var(--warn) }
+.vi:hover { border-color: var(--accent); border-left-color: var(--accent) }
+.vi .h { display: flex; gap: 8px; align-items: baseline }
+.vi .h b { font-size: 12.5px; line-height: 1.3 }
+.vi .h .w { margin-left: auto; font: 500 10.5px var(--mono); color: var(--muted); white-space: nowrap }
+.vi p { margin: 4px 0 6px; color: var(--fg2); font-size: 12px }
+.vi .imp2 { font-size: 11.5px; color: var(--muted); margin: -2px 0 6px }
+.vn-list { padding: 10px; display: grid; gap: 8px }
+.tab .tdot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); margin-left: -2px }
+.tab .tdot[hidden] { display: none }
+.cc .vflag { display: inline-flex; color: var(--warn); margin-left: -2px }
 .th .h { display: flex; align-items: center; gap: 8px }
 .th .h b { font-size: 13px }
 .th .ico { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; flex: none }
@@ -296,7 +310,7 @@ table.cbt .r { text-align: right }
   .sym.l2 { font-size: 9px } .sym.l3 { font-size: 7.5px }
   .ph .sub { display: none }   /* il titolo del pannello su una riga, accanto a ‹ Oggi › */
   .drv { -webkit-line-clamp: 4 }
-  .rate .v { font-size: 22px }
+  .rate .v { font-size: 18px }
 }
 
 .msg { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 20; max-width: calc(100% - 32px); box-shadow: var(--shadow); padding: 10px 14px; border-radius: 10px; background: var(--panel); border: 1px solid var(--warn); color: var(--warn); font-weight: 600; font-size: 12.5px }
@@ -387,6 +401,7 @@ table.cbt .r { text-align: right }
     <section class="panel p3">
       <div class="tabs">
         <button class="tab on" data-t="wk"><svg class="i s"><use href="#i-cal"/></svg>Settimana</button>
+        <button class="tab" data-t="vn" id="tabvn"><svg class="i s"><use href="#i-bolt"/></svg>Volatility<span class="tdot" hidden></span></button>
         <button class="tab" data-t="cb"><svg class="i s"><use href="#i-bank"/></svg>Banche centrali</button>
         <button class="tab" data-t="dv"><svg class="i s"><use href="#i-scale"/></svg>Divergenze</button>
         <button class="tab" data-t="in"><svg class="i s"><use href="#i-info"/></svg>Bias</button>
@@ -396,6 +411,7 @@ table.cbt .r { text-align: right }
         <div class="tabpane" id="t-cb"></div>
         <div class="tabpane" id="t-dv"></div>
         <div class="tabpane" id="t-in"></div>
+        <div class="tabpane" id="t-vn"></div>
       </div>
     </section>
   </div>
@@ -560,7 +576,7 @@ table.cbt .r { text-align: right }
     $("stamp").textContent = "dati " + hm(d.made);
     $("stamp").title = "Calendario letto alle " + (d.cal ? hm(d.cal) : "—") + (d.ai ? " · temi e driver delle " + hm(d.ai) + " (" + (d.ai_by || "AI") + ")" : "") +
       " · la pagina si aggiorna da sola ogni 5 minuti";
-    renderCcy(); renderToday(); renderWeek(); renderCB(); renderDiv(); renderInfo(); renderThemes(); renderNext();
+    renderCcy(); renderToday(); renderWeek(); renderCB(); renderDiv(); renderInfo(); renderThemes(); renderVnow(); renderNext();
   }
 
   function renderCcy() {
@@ -575,7 +591,7 @@ table.cbt .r { text-align: right }
         '</span><span class="surp ' + (x.last.bw === 1 ? "pos" : x.last.bw === 2 ? "neg" : "flat") + '" title="Previsto">' + (x.last.f ? "prev. " + it(x.last.f) : "—") + "</span></div>"
         : '<div class="t">—</div><div class="r"><span class="n">Nessun dato nelle ultime due settimane</span></div>';
       return '<div class="cc ' + x.bias + (sel === x.c ? " sel" : "") + '" data-c="' + x.c + '" title="' + esc(NAMES[x.c]) + ' · tocca per filtrare le news">' +
-        '<div class="h">' + sym(x.c) + '<span class="code">' + x.c + '</span><span class="bias ' + x.bias + '">' + ic(bi) + x.bias + "</span></div>" +
+        '<div class="h">' + sym(x.c) + '<span class="code">' + x.c + '</span>' + vnFlag(x.c) + '<span class="bias ' + x.bias + '">' + ic(bi) + x.bias + "</span></div>" +
         '<div class="rate"><span class="v">' + (it(x.rate) || "—") + '</span><span class="cb">' + esc(x.bank) + "</span></div>" +
         '<div class="move" title="Ultima mossa: ' + esc(moveText(x.move)) + '">' + mv + "</div>" +
         '<div class="str" title="Forza del bias: ' + String(x.score).replace(".", ",") + '">' + bars + "</div>" +
@@ -584,6 +600,7 @@ table.cbt .r { text-align: right }
         '<div class="last">' + last + "</div></div>";
     }).join("");
     el.querySelectorAll(".cc").forEach(function (c) { c.onclick = function () { pick(sel === c.dataset.c ? null : c.dataset.c); }; });
+    el.querySelectorAll(".vflag").forEach(function (f) { f.onclick = function (ev) { ev.stopPropagation(); $("tabvn").click(); }; });
   }
 
   // ---- pannello Oggi: un giorno alla volta, con ‹ › fra i giorni della settimana e "Oggi" per tornare (02/12/2026)
@@ -712,6 +729,38 @@ table.cbt .r { text-align: right }
     $("t-in").innerHTML = h;
   }
   function num(v) { return (v > 0 ? "+" : "") + Number(v).toFixed(2).replace(".", ","); }
+
+  // ---- le ultime 3 Volatility Now: una news che muove una valuta da meno di 3 ore mette il fulmine sulla sua scheda
+  function vnHits(c) {
+    return (D.vnow || []).filter(function (v) {
+      return now() - v.t < 3 * 3600 && (v.valuta === c || (v.asset || []).some(function (a) { return a[0].indexOf(c) >= 0; }));
+    });
+  }
+  function vnFlag(c) {
+    var h = vnHits(c);
+    return h.length ? '<span class="vflag" title="Volatility Now ' + esc(when(h[0].t)) + ": " + esc(h[0].titolo) + '">' + ic("i-bolt") + "</span>" : "";
+  }
+  function renderVnow() {
+    var v = D.vnow || [], el = $("t-vn");
+    var recent = v.some(function (x) { return now() - x.t < 3 * 3600; });
+    document.querySelector("#tabvn .tdot").hidden = !recent;
+    $("tabvn").title = recent ? "Una Volatility Now nelle ultime 3 ore" : "Le ultime 3 Volatility Now";
+    var h = '<div class="hint">' + (D.vnow_on ? "Le ultime 3 Volatility Now; tutte le altre sono sul canale news." :
+      "Volatility Now è spento (FFVOL_ENABLED).") + "</div>";
+    if (!v.length) { el.innerHTML = h + (D.vnow_on ? '<div class="empty">Nessuna Volatility Now recente.</div>' : ""); return; }
+    el.innerHTML = h + '<div class="vn-list">' + v.map(function (x, i) {
+      var tags = (x.asset || []).map(function (a) { var u = a[1] === "su"; return '<span class="tag ' + (u ? "u" : "d") + '">' + ic(u ? "i-up" : "i-down") + esc(a[0]) + "</span>"; }).join("");
+      return '<div class="vi ' + esc(x.impact || "") + '" data-i="' + i + '" title="Apri su Forex Factory"><div class="h"><b>' + esc(x.titolo) + '</b><span class="w">' + esc(when(x.t)) + "</span></div>" +
+        (x.sintesi ? "<p>" + esc(x.sintesi) + "</p>" : "") + (x.impatto ? '<div class="imp2">Impatto: ' + esc(x.impatto) + "</div>" : "") +
+        (tags ? '<div class="tags">' + tags + "</div>" : "") + "</div>";
+    }).join("") + "</div>";
+    el.querySelectorAll(".vi").forEach(function (d) { d.onclick = function () { openLink((D.vnow[+d.dataset.i] || {}).url); }; });
+  }
+  function openLink(u) {
+    if (!/^https:\/\/www\.forexfactory\.com\//.test(u || "")) return;
+    try { if (inTg) { tg.openLink(u); return; } } catch (e) {}
+    window.open(u, "_blank", "noopener");
+  }
 
   function renderThemes() {
     var el = $("themes");
