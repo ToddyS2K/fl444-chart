@@ -182,6 +182,11 @@ td.act.pos { color: var(--up) !important; font-weight: 700 } td.act.neg { color:
 .nowrow td { padding: 0 !important; border: 0 !important; position: relative; height: 0 }
 .nowrow div { height: 2px; background: linear-gradient(90deg, var(--accent), transparent) }
 .nowrow span { position: absolute; right: 12px; top: -9px; font: 700 10px var(--mono); color: #fff; background: var(--accent); padding: 1px 6px; border-radius: 4px }
+/* 03/12/2026 (segnalazione di Marco): la linea dell'ora in cima, senza news passate, finiva sotto l'intestazione fissa e
+   l'etichetta era tagliata: li' ha una riga sua, con l'etichetta dentro */
+.nowrow.first td { height: 20px }
+.nowrow.first div { position: absolute; left: 0; right: 0; top: 9px }
+.nowrow.first span { top: 3px }
 
 /* temi */
 .themes { padding: 10px; display: grid; gap: 8px }
@@ -419,7 +424,6 @@ table.cbt .r { text-align: right }
       <div class="mark"><svg class="i"><use href="#i-pulse"/></svg></div>
       <div><b>FL444 Macro Desk<em id="ver" hidden></em></b><span id="wk">—</span></div>
     </div>
-    <span class="pill" id="clima" hidden></span>
     <div class="spacer"></div>
     <div class="next" id="nextbox" hidden>
       <div class="ic"><svg class="i"><use href="#i-bolt"/></svg></div>
@@ -629,13 +633,6 @@ table.cbt .r { text-align: right }
     D = d;
     if (d.bot) { $("ver").textContent = "v" + d.bot; $("ver").hidden = false; }   // versione del bot (02/12/2026)
     $("wk").textContent = "Settimana " + dm(d.week[0] + 86400) + " – " + dm(d.week[1] - 86400 * 2);
-    var cl = $("clima");
-    if (d.clima) {
-      cl.hidden = false;
-      cl.className = "pill " + (d.clima === "risk-on" ? "ok" : d.clima === "risk-off" ? "bad" : "");
-      cl.innerHTML = '<span class="dot"></span>' + esc(d.clima === "misto" ? "Clima misto" : d.clima.replace("risk", "Risk"));
-      cl.title = "Clima del mercato dalle notizie (AI)";
-    } else cl.hidden = true;
     $("stamp").textContent = "dati " + hm(d.made);
     $("stamp").title = "Calendario letto alle " + (d.cal ? hm(d.cal) : "—") + (d.ai ? " · temi e driver delle " + hm(d.ai) + " (" + (d.ai_by || "AI") + ")" : "") +
       " · la pagina si aggiorna da sola ogni 5 minuti";
@@ -699,7 +696,7 @@ table.cbt .r { text-align: right }
     $("today").hidden = !evs.length;
     evs.forEach(function (e) {
       var past = e.t <= n;
-      if (isToday && !past && !lined) { lined = true; h += '<tr class="nowrow"><td colspan="8"><div></div><span>' + hm(n) + "</span></td></tr>"; }
+      if (isToday && !past && !lined) { lined = true; h += '<tr class="nowrow' + (h ? "" : " first") + '"><td colspan="8"><div></div><span>' + hm(n) + "</span></td></tr>"; }
       var cls = (past ? "past" : "") + (nx && e.t === nx.t && !past ? " nx" : "") + (sel && e.c !== sel ? " dim" : "");
       var st = past ? (e.a ? '<span class="done" title="Uscito">' + ic("i-check") + "</span>" : '<span class="done" title="Senza dato o in attesa">' + ic("i-clock") + "</span>")
                     : '<span class="eta">' + eta(e.t) + "</span>";
@@ -863,7 +860,7 @@ table.cbt .r { text-align: right }
       "<li><b>Tassi</b> (60%): il tasso previsto per la prossima riunione, +1 rialzo e −1 taglio; senza previsione l'ultima mossa (piena entro 90 giorni, metà entro 180).</li>" +
       "<li><b>Sorprese</b> (40%): i dati ad alto e medio impatto degli ultimi 14 giorni migliori o peggiori delle attese, giudicati da Forex Factory.</li>" +
       "<li><b>Punteggio</b>: 0,6 × tassi + 0,4 × sorprese, meno la media delle otto valute (conta il confronto). BUY da +0,25, SELL da −0,25.</li>" +
-      "<li>Temi, clima e driver li scrive l'AI dalle notizie di Forex Factory, al massimo ogni 2 ore; il bias non lo decide l'AI.</li></ul></div>";
+      "<li>Temi e driver li scrive l'AI dalle notizie di Forex Factory, al massimo ogni 2 ore; il bias non lo decide l'AI.</li></ul></div>";
     $("t-in").innerHTML = h;
   }
   function num(v) { return (v > 0 ? "+" : "") + Number(v).toFixed(2).replace(".", ","); }
