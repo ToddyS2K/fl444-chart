@@ -60,6 +60,11 @@ button { font: inherit; color: var(--fg); }
 .chip.plain { margin-left: auto; }
 .chip.icon { padding: 5px 9px; display: inline-flex; align-items: center; }
 .chip.icon svg { width: 14px; height: 14px; display: block; }
+/* 04/12/2026 (richiesta di Marco): sul computer lo schermo intero sempre in alto a destra, nel grafico singolo e nella
+   griglia; la prima riga lascia il suo posto */
+.app { position: relative; }
+#fs, #gfs { position: absolute; top: 0; right: 0; z-index: 2; }
+body.fsbtn header, body.fsbtn .gbar { padding-right: 44px; }
 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .info { font-size: 13px; color: var(--muted); }
 .info b { color: var(--fg); font-weight: 600; }
@@ -734,6 +739,8 @@ body.multi .app { max-width: none; }
     seg("g-sort", function (v) { GS.sort = v; });
     seg("g-cols", function (v) { GS.cols = +v; });
     $("back").addEventListener("click", backToGrid);
+    // 04/12/2026 (richiesta di Marco): in Telegram si torna alla griglia con il suo Back, "← Tutti" solo nel browser
+    if (inTg && tg.BackButton) $("back").hidden = true;
     $("prev").addEventListener("click", function () { step(-1); });
     $("next").addEventListener("click", function () { step(1); });
     if (inTg && tg.BackButton) try { tg.BackButton.onClick(backToGrid); } catch (e) {}
@@ -822,7 +829,9 @@ body.multi .app { max-width: none; }
     } else {
       document.addEventListener("fullscreenchange", show);
     }
-    bs.forEach(function (b) { b.hidden = false; });
+    // 04/12/2026 (richiesta di Marco): su telefono e tablet la pagina si apre gia' a schermo intero, il pulsante non serve
+    var mobile = tgFs && /^(android|ios)$/.test(tg.platform || "");
+    if (!mobile) { bs.forEach(function (b) { b.hidden = false; }); document.body.classList.add("fsbtn"); }
     show();
   }
 
