@@ -115,8 +115,9 @@ body.multi .app { max-width: none; }
 .seg button { border: 0; border-radius: 7px; background: transparent; padding: 4px 10px; font-size: 13px; color: var(--muted); cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--seg-on); color: var(--fg); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
 /* sul telefono: periodo, ordine e colonne nel foglio "Vista" (le colonne no: sempre Adatta, due per riga) */
-.vbtn { display: none; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 5px 10px;
-  font-size: 13px; cursor: pointer; align-items: center; gap: 6px; }
+/* Vista come MR, TR e Posizioni: stesso carattere, stesso margine e alto quanto loro (04/12/2026, richiesta di Marco) */
+.vbtn { display: none; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 5px 12px;
+  font-size: 13px; font-weight: 600; cursor: pointer; align-items: center; gap: 6px; align-self: stretch; }
 .vdot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 .shade { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 20; }
 .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--surface); border-top: 1px solid var(--line);
