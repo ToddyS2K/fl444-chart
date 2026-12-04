@@ -128,11 +128,13 @@ body.multi .app { max-width: none; }
 .sheet .seg button { flex: 1; padding: 8px 0; }
 .sheet .done { display: block; width: 100%; margin-top: 16px; border: 0; border-radius: 10px; padding: 10px 0; background: var(--accent);
   color: #fff; font-weight: 600; cursor: pointer; }
-@media (max-width: 600px) {
-  .gbar .grow { flex-basis: 100%; height: 0; }
-  .gbar .seg { display: none; }
-  .vbtn { display: inline-flex; margin-left: auto; }
-}
+/* 04/12/2026 (richiesta di Marco): Vista al posto di periodo, ordine e colonne quando non ci stanno su una riga (non piu'
+   a una larghezza fissa, che lasciava i comandi su due righe sfasate); se non ci sta neanche cosi', il titolo va sopra.
+   Le classi le mette fitBar() */
+.gbar.compact .seg { display: none; }
+.gbar.compact .vbtn { display: inline-flex; }
+.gbar.stack .grow { flex-basis: 100%; height: 0; }
+.gbar.stack .vbtn { margin-left: auto; }
 .grid { display: grid; gap: 8px; margin-top: 8px; }
 .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; cursor: pointer; }
 .tile:hover, .tile:focus-visible { border-color: var(--accent); outline: none; }
@@ -189,6 +191,8 @@ body.multi .app { max-width: none; }
         <span class="seg" id="s-tf"><button type="button" data-v="auto" aria-pressed="true">Auto</button><button type="button" data-v="W" aria-pressed="false">Weekly</button><button type="button" data-v="M" aria-pressed="false">Monthly</button></span></div>
       <div class="lab">Ordine</div>
       <span class="seg" id="s-sort"><button type="button" data-v="dash" aria-pressed="true">Dashboard</button><button type="button" data-v="near" aria-pressed="false">Vicini a un livello</button></span>
+      <div id="s-cols-box"><div class="lab">Colonne</div>
+        <span class="seg" id="s-cols"><button type="button" data-v="0" aria-pressed="true">Adatta</button><button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" aria-pressed="false">3</button><button type="button" data-v="4" aria-pressed="false">4</button></span></div>
       <button type="button" class="done" id="s-done">Fatto</button>
     </div>
   </div>
@@ -722,6 +726,7 @@ body.multi .app { max-width: none; }
     shown = G.items.slice();
     if (GS.sort === "near") shown.sort(function (a, b) { return nearKey(a) - nearKey(b); });
     $("g-count").textContent = shown.length + " EA";
+    fitBar();
     var grid = $("grid"), W = grid.clientWidth;
     var vh = (inTg && tg.viewportStableHeight) ? tg.viewportStableHeight : window.innerHeight;
     var top = grid.getBoundingClientRect().top + window.scrollY, H = Math.max(200, vh - top - 44);
@@ -759,12 +764,31 @@ body.multi .app { max-width: none; }
   // 04/12/2026: lo stesso valore nella barra (computer, tablet) e nel foglio Vista (telefono); il puntino su Vista
   // quando periodo o ordine non sono quelli di partenza
   function syncSegs() {
-    [["g-tf", GS.tf], ["s-tf", GS.tf], ["g-sort", GS.sort], ["s-sort", GS.sort], ["g-cols", String(GS.cols)]].forEach(function (x) {
+    [["g-tf", GS.tf], ["s-tf", GS.tf], ["g-sort", GS.sort], ["s-sort", GS.sort], ["g-cols", String(GS.cols)], ["s-cols", String(GS.cols)]].forEach(function (x) {
       Array.prototype.forEach.call($(x[0]).querySelectorAll("button"), function (b) {
         b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === x[1]));
       });
     });
-    $("g-vdot").hidden = GS.tf === "auto" && GS.sort === "dash";
+    $("g-vdot").hidden = GS.tf === "auto" && GS.sort === "dash" && GS.cols === 0;
+  }
+  // la barra della griglia su una riga: tutti i comandi se ci stanno, se no Vista; se non basta, il titolo sopra
+  function barOneLine(bar) {
+    var top = null, one = true;
+    Array.prototype.forEach.call(bar.children, function (el) {
+      if (el.hidden || el.classList.contains("grow")) return;
+      var cs = getComputedStyle(el);
+      if (cs.display === "none" || cs.position === "absolute") return;
+      if (top === null) top = el.offsetTop; else if (Math.abs(el.offsetTop - top) > 4) one = false;
+    });
+    return one;
+  }
+  function fitBar() {
+    var bar = document.querySelector(".gbar");
+    bar.classList.remove("compact", "stack");
+    if (!barOneLine(bar)) bar.classList.add("compact");
+    if (!barOneLine(bar)) bar.classList.add("stack");
+    // le colonne nel foglio solo dove contano (sotto i 600 pixel la griglia e' sempre Adatta, due per riga)
+    $("s-cols-box").hidden = $("grid").clientWidth < 600;
   }
   function sheetOpen() { return !$("sheet").hidden; }
   function openSheet() {
@@ -793,6 +817,7 @@ body.multi .app { max-width: none; }
     seg("g-cols", function (v) { GS.cols = +v; });
     seg("s-tf", function (v) { GS.tf = v; });
     seg("s-sort", function (v) { GS.sort = v; });
+    seg("s-cols", function (v) { GS.cols = +v; });
     $("g-view").addEventListener("click", openSheet);
     $("s-done").addEventListener("click", closeSheet);
     $("shade").addEventListener("click", closeSheet);
