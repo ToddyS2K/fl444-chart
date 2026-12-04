@@ -203,6 +203,12 @@ body.multi .app { max-width: none; }
     try { tg.ready(); tg.expand(); } catch (e) {}
     // il dito sul grafico sposta le candele: niente gesto verso il basso che riduce o chiude la finestra (Bot API 7.7)
     try { if (tg.isVersionAtLeast && tg.isVersionAtLeast("7.7")) tg.disableVerticalSwipes(); } catch (e) {}
+    // 04/12/2026 (richiesta di Marco, come BotFather): su telefono e tablet (Android, iOS) lo schermo intero
+    // all'apertura; sul computer la finestra di Telegram (ci si arriva con il pulsante dello schermo intero)
+    try {
+      if (/^(android|ios)$/.test(tg.platform || "") && tg.isVersionAtLeast && tg.isVersionAtLeast("8.0")
+          && typeof tg.requestFullscreen === "function" && !tg.isFullscreen) tg.requestFullscreen();
+    } catch (e) {}
     var setTheme = function () { if (tg.colorScheme) root.setAttribute("data-theme", tg.colorScheme); };
     setTheme();
     try { tg.onEvent("themeChanged", setTheme); } catch (e) {}
