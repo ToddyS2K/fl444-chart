@@ -12,6 +12,7 @@
   I dati li prepara il bot (src/fl444_macro.py) e li mette cifrati in un gist segreto, come il grafico: nell'indirizzo,
   dopo il # (non arriva a nessun server), g = gist, f = file, k = chiave (32 byte, base64url). La pagina rilegge il
   gist da sola ogni 5 minuti. Prova senza gist: #u=<indirizzo di un .json in chiaro>.
+  Dal 14/12/2026 nella barra in alto la forza delle valute del menu Currency del bot (riquadro #fxbox, renderFx).
   Si pubblica su GitHub Pages accanto alla pagina del grafico, come macro.html.
 -->
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -98,6 +99,35 @@ body .app { height: calc(100vh - var(--tg-safe-area-inset-top, 0px) - var(--tg-c
 .clock b { display: block; font: 600 18px var(--mono) }
 .clock span { font-size: 11px; color: var(--muted) }
 
+
+/* forza delle valute (14/12/2026, richiesta di Marco, mockup docs/mockup/Macro_Desk_Forza.html, versione A): un riquadro
+   nella barra, come «Prossima news»: le 8 valute dalla piu' forte alla piu' debole, una casella ciascuna, grigia nella
+   norma e verde o rossa piu' piena a ogni livello (le 4 tacche del bot), col bordo se forte o debole su tutto il
+   mercato; a destra la coppia */
+.fxs { display: flex; align-items: center; gap: 12px; padding: 6px 12px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 12px; box-shadow: var(--shadow); min-width: 0 }
+.fxs[hidden] { display: none }
+.fxs small { display: block; font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; font-weight: 600; white-space: nowrap }
+.fxs small i { font-style: normal; text-transform: none; letter-spacing: 0; margin-left: 4px }
+.fxs .sep { width: 1px; align-self: stretch; background: var(--line) }
+.fx-rk { display: flex; align-items: center; gap: 4px; margin-top: 3px }
+.fx-rk .end { font-size: 10px; color: var(--muted); font-weight: 600; margin: 0 4px }
+.fx-c { min-width: 46px; height: 24px; padding: 0 6px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center;
+  font: 700 12px var(--mono); letter-spacing: .3px; color: var(--muted); background: var(--panel2); cursor: default }
+.fx-c.u1 { background: color-mix(in srgb, var(--up) 22%, var(--panel)); color: var(--up) }
+.fx-c.u2 { background: color-mix(in srgb, var(--up) 42%, var(--panel)); color: var(--fg) }
+.fx-c.u3, .fx-c.u4 { background: var(--up); color: #fff }
+.fx-c.d1 { background: color-mix(in srgb, var(--down) 22%, var(--panel)); color: var(--down) }
+.fx-c.d2 { background: color-mix(in srgb, var(--down) 42%, var(--panel)); color: var(--fg) }
+.fx-c.d3, .fx-c.d4 { background: var(--down); color: #fff }
+.fx-c.dmu { box-shadow: 0 0 0 2px var(--panel), 0 0 0 3.5px var(--up) }
+.fx-c.dmd { box-shadow: 0 0 0 2px var(--panel), 0 0 0 3.5px var(--down) }
+.fx-pair { display: flex; align-items: center; gap: 7px; white-space: nowrap }
+.fx-pair b { font: 700 15px var(--mono) }
+.fx-pair .lg, .fx-pair .sh { font-weight: 800; font-size: 12px; letter-spacing: .5px } .fx-pair .lg { color: var(--up) } .fx-pair .sh { color: var(--down) }
+.fx-pair .pi { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center }
+.fx-pair .pi.up { background: var(--upbg); color: var(--up) } .fx-pair .pi.dn { background: var(--downbg); color: var(--down) }
+.fx-quiet { font-size: 12.5px; color: var(--fg2); white-space: nowrap }
 
 /* selettore del tema */
 .fullbtn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--fg2);
@@ -338,6 +368,13 @@ table.cbt .r { text-align: right }
   .main { grid-template-columns: 1fr }
   .clock { display: none }
   .next { width: 100% }
+  /* forza delle valute: a tutta larghezza, le 8 caselle su una riga e la coppia sotto */
+  .fxs { width: 100%; flex-wrap: wrap; gap: 8px }
+  .fxs > div:first-child { width: 100% }
+  .fx-rk { gap: 3px; width: 100% } .fx-rk .end { display: none }
+  .fx-c { min-width: 0; flex: 1; padding: 0 2px; font-size: 11px; height: 26px }
+  .fxs .sep { display: none }
+  .fx-pair, .fx-quiet { width: 100%; padding-top: 6px; border-top: 1px solid var(--line2) }
   /* sul telefono lo schermo intero in alto a destra, sulla riga del titolo (02/12/2026, richiesta di Marco) */
   .fullbtn { position: absolute; top: 12px; right: 2px }
   /* due schede per riga: simbolo, codice e bias stanno su una riga */
@@ -425,6 +462,7 @@ table.cbt .r { text-align: right }
       <div><b>FL444 Macro Desk<em id="ver" hidden></em></b><span id="wk">—</span></div>
     </div>
     <div class="spacer"></div>
+    <div class="fxs" id="fxbox" hidden></div>
     <div class="next" id="nextbox" hidden>
       <div class="ic"><svg class="i"><use href="#i-bolt"/></svg></div>
       <div><small>Prossima news</small><b id="nextname"></b></div>
@@ -559,7 +597,8 @@ table.cbt .r { text-align: right }
     b.classList.toggle("on", on);
   }
   if (tgFull || docFull) {
-    $("full").hidden = false;
+    // 04/12/2026 (richiesta di Marco): su telefono e tablet si apre gia' a schermo intero, il pulsante non serve
+    $("full").hidden = tgFull && /^(android|ios)$/.test(tg.platform || "");
     $("full").onclick = function () {
       try {
         if (tgFull) { if (tg.isFullscreen) tg.exitFullscreen(); else tg.requestFullscreen(); }
@@ -644,7 +683,32 @@ table.cbt .r { text-align: right }
     $("stamp").textContent = "dati " + hm(d.made);
     $("stamp").title = "Calendario letto alle " + (d.cal ? hm(d.cal) : "—") + (d.ai ? " · temi e driver delle " + hm(d.ai) + " (" + (d.ai_by || "AI") + ")" : "") +
       " · la pagina si aggiorna da sola ogni 5 minuti";
-    renderCcy(); renderToday(); renderWeek(); renderCB(); renderInfo(); renderThemes(); renderVnow(); renderEA(); renderCot(); renderNext();
+    renderCcy(); renderToday(); renderWeek(); renderCB(); renderInfo(); renderThemes(); renderVnow(); renderEA(); renderCot(); renderNext(); renderFx();
+  }
+
+  // forza delle valute (14/12/2026): d.fx = {rows: [[valuta, Z, tacche con il segno, stato]], pair: [nome, long], day}
+  // dal menu Currency del bot; senza (bot vecchio, FX_DOMINANCE spento, servizio fermo) il riquadro non c'e'
+  var FX_LV = ["nella norma", "sopra il solito", "ampio", "eccezionale", "molto eccezionale"];
+  function renderFx() {
+    var el = $("fxbox"), fx = D.fx;
+    if (!fx || !fx.rows || !fx.rows.length) { el.hidden = true; el.innerHTML = ""; return; }
+    var ch = fx.rows.map(function (r) {
+      var c = r[0], z = r[1], n = Math.min(4, Math.abs(r[2] || 0)), up = (r[2] || 0) > 0, st = r[3] || 0;
+      var cls = n ? (up ? "u" : "d") + n : "";
+      if (Math.abs(st) === 2) cls += st > 0 ? " dmu" : " dmd";
+      var word = Math.abs(st) === 2 ? (st > 0 ? "forte" : "debole") + " su tutto il mercato" :
+        Math.abs(st) === 1 ? (st > 0 ? "forte" : "debole") + ", in formazione" :
+        n ? FX_LV[n] + (up ? " al rialzo" : " al ribasso") : "nella norma";
+      return '<span class="fx-c ' + cls + '" title="' + esc(NAMES[c] || c) + ": " + word +
+        (z == null ? "" : " · Z " + (z > 0 ? "+" : "") + String(z).replace(".", ",")) + '">' + esc(c) + "</span>";
+    }).join("");
+    var p = fx.pair;
+    var right = p ? '<div class="fx-pair"><span class="pi ' + (p[1] ? "up" : "dn") + '">' + ic(p[1] ? "i-up" : "i-down") + "</span><b>" + esc(p[0]) +
+      '</b><span class="' + (p[1] ? "lg" : "sh") + '">' + (p[1] ? "LONG" : "SHORT") + "</span></div>" : '<div class="fx-quiet">Mercato nella norma</div>';
+    el.innerHTML = '<div><small>Forza delle valute' + (fx.day ? "<i>· " + esc(fx.day) + "</i>" : "") + '</small><div class="fx-rk"><span class="end">Forte</span>' +
+      ch + '<span class="end">Debole</span></div></div><span class="sep"></span>' + right;
+    el.title = "Ogni valuta contro le altre 7, rispetto al normale per l'ora (TDS Currency Dominance): dalla più forte alla più debole. Il riquadro si aggiorna con il Desk, ogni 5 minuti.";
+    el.hidden = false;
   }
 
   function renderCcy() {
