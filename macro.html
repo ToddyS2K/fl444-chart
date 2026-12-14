@@ -104,15 +104,17 @@ body .app { height: calc(100vh - var(--tg-safe-area-inset-top, 0px) - var(--tg-c
    nella barra, come «Prossima news»: le 8 valute dalla piu' forte alla piu' debole, una casella ciascuna, grigia nella
    norma e verde o rossa piu' piena a ogni livello (le 4 tacche del bot), col bordo se forte o debole su tutto il
    mercato; a destra la coppia */
-.fxs { display: flex; align-items: center; gap: 12px; padding: 6px 12px; background: var(--panel); border: 1px solid var(--line);
-  border-radius: 12px; box-shadow: var(--shadow); min-width: 0 }
+.fxs { display: flex; align-items: center; gap: 12px; padding: 4px 12px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 12px; box-shadow: var(--shadow); min-width: 0; align-self: stretch }
+/* 14/12/2026 (richiesta di Marco): alto come «Prossima news»; caselle e margini stretti perche' ci stia, e stretch
+   perche' prenda l'altezza della riga (quella di «Prossima news») anche se i caratteri dell'app sono diversi */
 .fxs[hidden] { display: none }
 .fxs small { display: block; font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; font-weight: 600; white-space: nowrap }
 .fxs small i { font-style: normal; text-transform: none; letter-spacing: 0; margin-left: 4px }
 .fxs .sep { width: 1px; align-self: stretch; background: var(--line) }
-.fx-rk { display: flex; align-items: center; gap: 4px; margin-top: 3px }
+.fx-rk { display: flex; align-items: center; gap: 4px; margin-top: 2px }
 .fx-rk .end { font-size: 10px; color: var(--muted); font-weight: 600; margin: 0 4px }
-.fx-c { min-width: 46px; height: 24px; padding: 0 6px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center;
+.fx-c { min-width: 46px; height: 20px; padding: 0 6px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center;
   font: 700 12px var(--mono); letter-spacing: .3px; color: var(--muted); background: var(--panel2); cursor: default }
 .fx-c.u1 { background: color-mix(in srgb, var(--up) 22%, var(--panel)); color: var(--up) }
 .fx-c.u2 { background: color-mix(in srgb, var(--up) 42%, var(--panel)); color: var(--fg) }
@@ -125,9 +127,8 @@ body .app { height: calc(100vh - var(--tg-safe-area-inset-top, 0px) - var(--tg-c
 .fx-pair { display: flex; align-items: center; gap: 7px; white-space: nowrap }
 .fx-pair b { font: 700 15px var(--mono) }
 .fx-pair .lg, .fx-pair .sh { font-weight: 800; font-size: 12px; letter-spacing: .5px } .fx-pair .lg { color: var(--up) } .fx-pair .sh { color: var(--down) }
-.fx-pair .pi { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center }
+.fx-pair .pi { width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center }
 .fx-pair .pi.up { background: var(--upbg); color: var(--up) } .fx-pair .pi.dn { background: var(--downbg); color: var(--down) }
-.fx-quiet { font-size: 12.5px; color: var(--fg2); white-space: nowrap }
 
 /* selettore del tema */
 .fullbtn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--fg2);
@@ -374,7 +375,7 @@ table.cbt .r { text-align: right }
   .fx-rk { gap: 3px; width: 100% } .fx-rk .end { display: none }
   .fx-c { min-width: 0; flex: 1; padding: 0 2px; font-size: 11px; height: 26px }
   .fxs .sep { display: none }
-  .fx-pair, .fx-quiet { width: 100%; padding-top: 6px; border-top: 1px solid var(--line2) }
+  .fx-pair { width: 100%; padding-top: 6px; border-top: 1px solid var(--line2) }
   /* sul telefono lo schermo intero in alto a destra, sulla riga del titolo (02/12/2026, richiesta di Marco) */
   .fullbtn { position: absolute; top: 12px; right: 2px }
   /* due schede per riga: simbolo, codice e bias stanno su una riga */
@@ -704,9 +705,9 @@ table.cbt .r { text-align: right }
     }).join("");
     var p = fx.pair;
     var right = p ? '<div class="fx-pair"><span class="pi ' + (p[1] ? "up" : "dn") + '">' + ic(p[1] ? "i-up" : "i-down") + "</span><b>" + esc(p[0]) +
-      '</b><span class="' + (p[1] ? "lg" : "sh") + '">' + (p[1] ? "LONG" : "SHORT") + "</span></div>" : '<div class="fx-quiet">Mercato nella norma</div>';
+      '</b><span class="' + (p[1] ? "lg" : "sh") + '">' + (p[1] ? "LONG" : "SHORT") + "</span></div>" : "";   // senza coppia niente (14/12/2026, Marco: «Mercato nella norma» inutile)
     el.innerHTML = '<div><small>Forza delle valute' + (fx.day ? "<i>· " + esc(fx.day) + "</i>" : "") + '</small><div class="fx-rk"><span class="end">Forte</span>' +
-      ch + '<span class="end">Debole</span></div></div><span class="sep"></span>' + right;
+      ch + '<span class="end">Debole</span></div></div>' + (right ? '<span class="sep"></span>' + right : "");
     el.title = "Ogni valuta contro le altre 7, rispetto al normale per l'ora (TDS Currency Dominance): dalla più forte alla più debole. Il riquadro si aggiorna con il Desk, ogni 5 minuti.";
     el.hidden = false;
   }
