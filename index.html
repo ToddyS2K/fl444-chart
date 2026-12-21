@@ -135,6 +135,9 @@ body.multi .app { max-width: none; }
 .gbar.compact .vbtn { display: inline-flex; }
 .gbar.stack .grow { flex-basis: 100%; height: 0; }
 .gbar.stack .vbtn { margin-left: auto; }
+/* con il titolo sopra, Vista sta sotto il pulsante dello schermo intero, allineato a destra (04/12/2026, richiesta di Marco):
+   lo spazio per il pulsante serve solo alla riga del titolo */
+body.fsbtn .gbar.stack { padding-right: 0; }
 .grid { display: grid; gap: 8px; margin-top: 8px; }
 .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; cursor: pointer; }
 .tile:hover, .tile:focus-visible { border-color: var(--accent); outline: none; }
